@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ຈັດການຮ້ານສະນຸກເກີ</title>
+<meta name="claude:search" content="Snooker hall manager in Lao, Thai and English: a point of sale and cash book. Staff open tables, time play by the hour or frame, add food and drinks from a menu in categories, take payment and print or save receipts; the owner records income and expenses, tracks stock and debts, and reads profit and cash reports. Green snooker tables on a deep red carpet. ຈັດການໂຕະສະນຸກ, ຈົດບິນ, ພິມບິນ, ລາຍຮັບລາຍຈ່າຍ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&family=Noto+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#180a0e);--ink:light-dark(#230d13,#f8eeee);--mute:light-dark(#6d535a,#c3a5ab);--line:light-dark(#e2d3d6,#45262d);--soft:light-dark(#f8f0f1,#291218);--carpet:#5b1020;--carpet2:#430a16;--baize:#0c7a4f;--yel:#ffd22e;--red:light-dark(#b3142b,#ff8b96);--ok:light-dark(#08633f,#63d6a3);--f:"Noto Sans","Noto Sans Lao","Noto Sans Thai","Phetsarath OT","Lao UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;font-variant-numeric:tabular-nums}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,4vw,32px);line-height:1.35;font-weight:800}h2{font-size:22px;line-height:1.4;font-weight:800}h3{font-size:17px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:600}
+button:hover{border-color:currentColor}button:disabled{opacity:.5;cursor:default}
+button.y{background:var(--yel);color:#2a0b12;border-color:var(--yel)}button.y:hover{background:#ffe06b}
+button.d{color:var(--red)}button.s{min-width:44px;padding:4px 10px}
+:focus-visible{outline:3px solid #2f8cff;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}label>*{font-size:16px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.mute{color:var(--mute)}.sm{font-size:14px}.r{text-align:right}.red{color:var(--red)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}th{font-size:14px;font-weight:600;color:var(--mute);text-align:left}td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th.r{text-align:right}tr.t td{font-weight:800;border-bottom:2px solid var(--ink)}tr[data-a]{cursor:pointer}tr[data-a]:hover{background:var(--soft)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0 2px 8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:14px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#print{display:none}@media print{body>*:not(#print){display:none!important}#print{display:block}#print img{display:block;width:100%}html,body{background:#fff}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--carpet2);color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:8px}
+#shop{font-weight:800;font-size:18px;flex:1 0 130px}
+nav{display:flex;flex-wrap:wrap}nav button,#lang{background:none;border:0;color:#f3d9de;border-radius:8px;padding:6px 12px}#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}nav button[aria-current=page]{background:#fff;color:var(--carpet2)}
+#bell{background:none;border:0;color:#f3d9de}#bell[hidden]{display:none}#bell span,#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}#lang{width:auto;min-height:44px}#lang option{color:#230d13;background:#fff}
+@media(max-width:820px){header .w{gap:2px 4px}#shop{flex:1 1 60px;overflow-wrap:anywhere}#bell,#lang{padding-inline:8px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(6,1fr)}nav button{padding:6px 1px;font-size:14px}}
+#demo{background:var(--yel);color:#2a0b12;padding-block:6px}#demo[hidden]{display:none}#demo button{background:#2a0b12;color:#fff;border:0}
+main{padding-bottom:64px}main>section{padding-block:28px 8px}
+.band{background:var(--carpet);color:#fff;padding-block:22px 32px!important}.band .mute{color:#eec6cd}.band button:not(.y,.tb){color:var(--ink)}
+.fig{display:flex;flex-wrap:wrap;gap:6px 36px}.fig b{display:block;font-size:clamp(20px,3.4vw,28px);line-height:1.3}
+#hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;margin-top:20px}
+.tb{position:relative;display:block;text-align:left;width:100%;min-height:172px;padding:16px 22px;border:13px solid #6f3a1d;border-radius:20px;color:#fff;background:#0a4f35;box-shadow:inset 0 0 0 4px #073a27,0 12px 0 #350711;font-weight:400}
+.tb:hover{border-color:#8a4b28}.tb.on{background:radial-gradient(ellipse at 50% 40%,#22a870,#0c7a4f 62%,#096440)}
+.tb.hold{background:#3c6a58}
+.tb i{position:absolute;width:20px;height:20px;border-radius:50%;background:#100507}
+.tb i:nth-of-type(1){left:-10px;top:-10px}.tb i:nth-of-type(2){left:calc(50% - 10px);top:-13px}.tb i:nth-of-type(3){right:-10px;top:-10px}.tb i:nth-of-type(4){left:-10px;bottom:-10px}.tb i:nth-of-type(5){left:calc(50% - 10px);bottom:-13px}.tb i:nth-of-type(6){right:-10px;bottom:-10px}
+.tb svg{position:absolute;right:18px;top:0;height:100%;width:38%;pointer-events:none}
+.tb b{display:block;font-size:18px;font-weight:800}.tb .clk{font-size:32px;font-weight:800;line-height:1.3}.tb span{display:block;position:relative;text-shadow:0 1px 2px #04301f}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}dialog::backdrop{background:#1a0509b8}
+dialog>div{padding:18px;display:grid;gap:16px}dialog form{display:grid;gap:14px}
+#toast{position:fixed;inset:auto auto 20px 50%;margin:0;transform:translateX(-50%);background:#230d13;color:#fff;border:1px solid #fff5;padding:10px 18px;border-radius:10px;z-index:99;max-width:90vw}#toast:empty{display:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.pg button{text-align:left;padding:8px 12px;line-height:1.4}.pg small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{display:block}.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}.seg span{display:block;padding:8px 14px;border:1px solid var(--line);border-radius:8px}.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid #2f8cff}
+.big{font-size:32px;font-weight:800;line-height:1.3}
+#rc{width:min(100%,320px);margin:auto;display:block;border:1px solid var(--line);background:#fff}
+.bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}.bars div{flex:1;background:var(--carpet);border-radius:3px 3px 0 0;min-height:1px}:root .bars div{background:light-dark(#8a1c33,#e0607a)}.bars div:hover{background:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px}
+.hb{display:grid;grid-template-columns:7.5em 1fr auto;gap:10px;align-items:center;padding:6px 0}.hb u{display:block;height:14px;border-radius:0 3px 3px 0;background:var(--baize)}
+</style>
+<header><div class="w"><div id="shop">ຮ້ານສະນຸກເກີ</div><nav id="nav"></nav><button id="bell" data-a="log" hidden></button><select id="lang" aria-label="ພາສາ / Language"><option value="0">ລາວ</option><option value="1">ไทย</option><option value="2">English</option></select></div></header>
+<div id="demo" hidden><div class="w row sp"><span id="demot"></span><button data-a="exitDemo" id="demob"></button></div></div>
+<div id="prev" hidden style="background:#fff;color:#8f0d22;padding-block:8px;font-weight:600"><div class="w"></div></div>
+<main id="main"><section class="w"><p>ກຳລັງໂຫຼດຂໍ້ມູນ…</p></section></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div><div id="print"></div>
+<script>
+{
+/* ---------- ພາສາ: key|ລາວ|ไทย|English ---------- */
+const T={};`home|ໂຕະ|โต๊ะ|Tables
+bills|ບິນ|บิล|Bills
+book|ບັນຊີ|บัญชี|Cash book
+stock|ເມນູ|เมนู|Menu
+stockH|ເມນູ ແລະ ສິນຄ້າ|เมนูและสินค้า|Menu and stock
+rep|ລາຍງານ|รายงาน|Reports
+set|ຕັ້ງຄ່າ|ตั้งค่า|Settings
+free|ວ່າງ|ว่าง|Free
+tapopen|ແຕະເພື່ອເປີດໂຕະ|แตะเพื่อเปิดโต๊ะ|Tap to open
+paused|ພັກເວລາ|พักเวลา|Paused
+inuse|ໂຕະກຳລັງຫຼິ້ນ|โต๊ะที่เล่นอยู่|Tables in play
+today|ມື້ນີ້|วันนี้|Today
+yest|ມື້ວານ|เมื่อวาน|Yesterday
+d7|7 ວັນ|7 วัน|7 days
+month|ເດືອນນີ້|เดือนนี้|This month
+lmonth|ເດືອນກ່ອນ|เดือนก่อน|Last month
+salesToday|ຍອດຂາຍມື້ນີ້|ยอดขายวันนี้|Sales today
+running|ຍອດທີ່ຍັງບໍ່ທັນຄິດເງິນ|ยอดที่ยังไม่คิดเงิน|Still on tables
+counter|ຂາຍໜ້າຮ້ານ|ขายหน้าร้าน|Counter sale
+counterS|ຂາຍເຄື່ອງດື່ມ ຫຼື ສິນຄ້າ ໂດຍບໍ່ເປີດໂຕະ|ขายเครื่องดื่มหรือสินค้าโดยไม่เปิดโต๊ะ|Sell goods without a table
+recent|ບິນຫຼ້າສຸດ|บิลล่าสุด|Latest bills
+nobill|ຍັງບໍ່ມີບິນ. ເປີດໂຕະ ຫຼື ຂາຍໜ້າຮ້ານ ແລ້ວກົດຄິດເງິນ.|ยังไม่มีบิล เปิดโต๊ะหรือขายหน้าร้าน แล้วกดคิดเงิน|No bills yet. Open a table or make a counter sale, then check out.
+open|ເປີດໂຕະ|เปิดโต๊ะ|Open table
+how|ຄິດເງິນແບບ|คิดเงินแบบ|Charge by
+hour|ຊົ່ວໂມງ|ชั่วโมง|Hour
+frame|ເກມ|เกม|Frame
+frames|ຈຳນວນເກມ|จำนวนเกม|Frames
+cust|ຊື່ລູກຄ້າ|ชื่อลูกค้า|Customer
+ago|ເລີ່ມຫຼິ້ນກ່ອນໜ້ານີ້ (ນາທີ)|เริ่มเล่นก่อนหน้านี้ (นาที)|Started earlier by (minutes)
+start|ເລີ່ມ|เริ่ม|Start
+end|ສິ້ນສຸດ|สิ้นสุด|End
+close|ປິດ|ปิด|Close
+cancel|ຍົກເລີກ|ยกเลิก|Cancel
+save|ບັນທຶກ|บันทึก|Save
+del|ລຶບ|ลบ|Delete
+edit|ແກ້ໄຂ|แก้ไข|Edit
+food|ອາຫານ|อาหาร|Food
+drink|ເຄື່ອງດື່ມ|เครื่องดื่ม|Drinks
+beer|ເບຍ ແລະ ເຫຼົ້າ|เบียร์และเหล้า|Beer and spirits
+snack|ເຂົ້າໜົມ, ຂອງກິນຫຼິ້ນ|ขนม ของกินเล่น|Snacks
+gear|ອຸປະກອນສະນຸກ|อุปกรณ์สนุกเกอร์|Snooker gear
+other|ອື່ນໆ|อื่นๆ|Other
+newcat|ໝວດໃໝ່…|หมวดใหม่…|New category…
+newcatN|ຊື່ໝວດໃໝ່|ชื่อหมวดใหม่|New category name
+bulk|ເພີ່ມຫຼາຍລາຍການ|เพิ่มหลายรายการ|Add several
+bulkN|ໃສ່ລາຄາສະເພາະເມນູທີ່ຮ້ານມີ. ລາຍການທີ່ບໍ່ໃສ່ລາຄາຈະບໍ່ຖືກເພີ່ມ. ຊ່ອງສະຕ໋ອກເວັ້ນຫວ່າງໄວ້ໄດ້ ຖ້າບໍ່ຢາກນັບ.|ใส่ราคาเฉพาะเมนูที่ร้านมี รายการที่ไม่ใส่ราคาจะไม่ถูกเพิ่ม ช่องสต็อกเว้นว่างได้ถ้าไม่ต้องการนับ|Price only what you sell; rows without a price are skipped. Leave stock empty for items you do not want to count.
+stk|ສະຕ໋ອກ|สต็อก|Stock
+track|ນັບສະຕ໋ອກ ແລະ ຕັດທັນທີເມື່ອລູກຄ້າສັ່ງ|นับสต็อกและตัดทันทีเมื่อลูกค้าสั่ง|Count stock and deduct as soon as it is ordered
+trackN|ບໍ່ນັບສະຕ໋ອກ: ຂາຍໄດ້ຕະຫຼອດ ແລະ ບໍ່ມີການແຈ້ງເຕືອນ.|ไม่นับสต็อก: ขายได้ตลอดและไม่มีการแจ้งเตือน|Not counted: always on sale, with no alerts.
+delQ|ລາຍການນີ້ຈະຫາຍໄປຈາກເມນູ. ບິນເກົ່າ ແລະ ລາຍງານທີ່ຜ່ານມາຍັງຢູ່ຄືເກົ່າ.|รายการนี้จะหายไปจากเมนู บิลเก่าและรายงานที่ผ่านมายังอยู่เหมือนเดิม|This item leaves the menu. Past bills and reports stay as they are.
+delBusy|ລາຍການນີ້ຍັງຢູ່ໃນບິນຂອງໂຕະທີ່ກຳລັງຫຼິ້ນ. ຄິດເງິນ ຫຼື ເອົາອອກຈາກໂຕະກ່ອນ|รายการนี้ยังอยู่ในบิลของโต๊ะที่เล่นอยู่ คิดเงินหรือเอาออกจากโต๊ะก่อน|This item is on an open table. Check out or remove it there first
+loss|ຂອງທີ່ເຫຼືອເສຍ ຫຼື ຫາຍແທ້, ໃຫ້ຈົດເປັນຂາດທຶນ|ของที่เหลือเสียหรือหายจริง ให้จดเป็นขาดทุน|The remaining goods were really lost: record the loss of
+deleted|ລຶບແລ້ວ|ลบแล้ว|Deleted
+saveO|ບັນທຶກອໍເດີ|บันทึกออเดอร์|Save order
+unsaved|ຍັງບໍ່ບັນທຶກ|ยังไม่บันทึก|Not saved yet
+lockd|ບັນທຶກແລ້ວ|บันทึกแล้ว|Saved
+orderOK|ບັນທຶກອໍເດີແລ້ວ|บันทึกออเดอร์แล้ว|Order saved
+editO|ແກ້ໄຂອໍເດີ|แก้ไขออเดอร์|Change saved order
+editN|ການແກ້ໄຂນີ້ຈະຖືກຈົດໄວ້ ແລະ ແຈ້ງເຕືອນໃນລະບົບ. ລຶບປະຫວັດບໍ່ໄດ້.|การแก้ไขนี้จะถูกบันทึกและแจ้งเตือนในระบบ ลบประวัติไม่ได้|This change is logged and raises an alert. The log cannot be deleted.
+newQ|ຈຳນວນທີ່ຖືກຕ້ອງ|จำนวนที่ถูกต้อง|Correct quantity
+fewer|ໃສ່ຈຳນວນໜ້ອຍກວ່າທີ່ບັນທຶກໄວ້. ຖ້າສັ່ງເພີ່ມ ໃຫ້ແຕະເມນູ|ใส่จำนวนน้อยกว่าที่บันทึกไว้ ถ้าสั่งเพิ่มให้แตะเมนู|Enter less than the saved quantity. To add more, tap the menu
+waste|ຂອງເສຍແລ້ວ, ບໍ່ເອົາກັບເຂົ້າສະຕ໋ອກ|ของเสียแล้ว ไม่นำกลับเข้าสต็อก|Wasted: do not return it to stock
+who|ຜູ້ແກ້ໄຂ|ผู้แก้ไข|Changed by
+logT|ການແຈ້ງເຕືອນການແກ້ໄຂ|แจ้งเตือนการแก้ไข|Change alerts
+bell|ແຈ້ງເຕືອນ|แจ้งเตือน|Alerts
+newlog|ມີການແກ້ໄຂທີ່ຍັງບໍ່ໄດ້ກວດ|มีการแก้ไขที่ยังไม่ได้ตรวจ|Changes not reviewed yet
+see|ເບິ່ງ|ดู|View
+seen|ຮັບຮູ້ທັງໝົດແລ້ວ|รับทราบทั้งหมด|Mark all reviewed
+isnew|ໃໝ່|ใหม่|New
+nolog|ຍັງບໍ່ມີການແກ້ໄຂ.|ยังไม่มีการแก้ไข|No changes yet.
+edited|ມີການແກ້ໄຂ|มีการแก้ไข|Changed
+lq|ແກ້ໄຂອໍເດີ|แก้ไขออเดอร์|Order changed
+ld|ຍົກເລີກໂຕະ|ยกเลิกโต๊ะ|Table discarded
+lv|ຍົກເລີກບິນ|ยกเลิกบิล|Bill voided
+lf|ແກ້ຈຳນວນເກມ|แก้จำนวนเกม|Frames changed
+coutC|ເງິນອອກ ລວມຕົ້ນທຶນສິນຄ້າ|เงินออก รวมต้นทุนสินค้า|Money out incl. cost of goods
+cogsR|ຕົ້ນທຶນສິນຄ້າທີ່ຂາຍ|ต้นทุนสินค้าที่ขาย|Cost of goods sold
+onsale|ຫັກເມື່ອຂາຍອອກ|หักเมื่อขายออก|deducted when sold
+bookN|ເງິນທີ່ຊື້ສິນຄ້າເຂົ້າສະຕ໋ອກຈະຖືກຫັກເປັນຕົ້ນທຶນເມື່ອຂາຍອອກ, ເພື່ອບໍ່ໃຫ້ຫັກຊ້ຳສອງເທື່ອ.|เงินที่ซื้อสินค้าเข้าสต็อกจะหักเป็นต้นทุนเมื่อขายออก เพื่อไม่ให้หักซ้ำสองครั้ง|Stock purchases are deducted as cost when the goods sell, so nothing is counted twice.
+realout|ເງິນທີ່ຈ່າຍອອກຈິງໃນຊ່ວງນີ້|เงินที่จ่ายออกจริงในช่วงนี้|Actually paid out in this period
+missT|ຂາຍແລ້ວ ແຕ່ຍັງບໍ່ມີຕົ້ນທຶນ|ขายแล้วแต่ยังไม่มีต้นทุน|Sold without a cost price
+missP|ລາຍການທີ່ຍັງບໍ່ມີຕົ້ນທຶນ|รายการที่ยังไม่มีต้นทุน|Items without a cost price
+setcost|ໃສ່ຕົ້ນທຶນ|ใส่ต้นทุน|Enter costs
+costN|ໃສ່ຕົ້ນທຶນຕໍ່ 1 ອັນທີ່ຂາຍ (ບໍ່ແມ່ນຕໍ່ແກັດ). ບິນເກົ່າທີ່ຍັງບໍ່ມີຕົ້ນທຶນຈະຖືກຄິດໃຫ້ນຳ.|ใส่ต้นทุนต่อ 1 ชิ้นที่ขาย (ไม่ใช่ต่อลัง) บิลเก่าที่ยังไม่มีต้นทุนจะถูกคิดให้ด้วย|Enter the cost of one unit as sold, not per case. Past bills without a cost are filled in too.
+unitc|ຕົ້ນທຶນຕໍ່ 1 ອັນ|ต้นทุนต่อ 1 ชิ้น|Cost per unit
+prevT|ໜ້ານີ້ເປັນພຽງໜ້າເບິ່ງໄຟລ໌: ຂໍ້ມູນທີ່ຈົດອາດຫາຍ. ດາວໂຫຼດໄຟລ໌ໄປເປີດໃນ Chrome ກ່ອນໃຊ້ຈິງ.|หน้านี้เป็นเพียงหน้าดูไฟล์: ข้อมูลที่จดอาจหาย ดาวน์โหลดไฟล์ไปเปิดใน Chrome ก่อนใช้จริง|This is only a file preview: what you enter may be lost. Download the file and open it in Chrome.
+bkcopy|ສຳເນົາຂໍ້ມູນທັງໝົດ|คัดลอกข้อมูลทั้งหมด|Copy all data
+bkpaste|ວາງຂໍ້ມູນທີ່ສຳເນົາມາ|วางข้อมูลที่คัดลอกมา|Paste copied data
+copied|ສຳເນົາແລ້ວ|คัดลอกแล้ว|Copied
+blankN|ຖ້າເວັ້ນຊ່ອງ "ຍັງເຫຼືອ" ໃຫ້ຫວ່າງ, ລາຍການນີ້ຈະຍັງບໍ່ນັບສະຕ໋ອກ ຈົນກວ່າຈະກົດເພີ່ມສະຕ໋ອກ.|ถ้าเว้นช่อง "คงเหลือ" ว่าง รายการนี้จะยังไม่นับสต็อกจนกว่าจะกดเพิ่มสต็อก|If "In stock" is empty, this item is not counted until you add stock.
+made|ບໍ່ນັບສະຕ໋ອກ|ไม่นับสต็อก|Not counted
+ingr|ຊື້ວັດຖຸດິບເຮັດອາຫານ|ซื้อวัตถุดิบทำอาหาร|Cooking ingredients
+findm|ຄົ້ນຫາເມນູ|ค้นหาเมนู|Search the menu
+pause|ພັກເວລາ|พักเวลา|Pause
+resume|ຫຼິ້ນຕໍ່|เล่นต่อ|Resume
+move|ຍ້າຍໂຕະໄປ…|ย้ายโต๊ะไป…|Move to…
+voidS|ຍົກເລີກໂຕະນີ້|ยกเลิกโต๊ะนี้|Discard this table
+voidQ|ລາຍການທັງໝົດຂອງໂຕະນີ້ຈະຫາຍໄປ ແລະ ບໍ່ອອກບິນ.|รายการทั้งหมดของโต๊ะนี้จะหายไปและไม่ออกบิล|Everything on this table is dropped and no bill is made.
+tableFee|ຄ່າໂຕະ|ค่าโต๊ะ|Table charge
+goods|ຄ່າສິນຄ້າ|ค่าสินค้า|Goods
+total|ລວມທັງໝົດ|รวมทั้งหมด|Total
+addgoods|ເມນູ: ແຕະເພື່ອໃສ່ບິນ|เมนู: แตะเพื่อใส่บิล|Menu: tap to add to the bill
+nogoods|ຍັງບໍ່ມີເມນູ. ກົດເພີ່ມອາຫານ ຫຼື ເຄື່ອງດື່ມໄດ້ເລີຍ.|ยังไม่มีเมนู กดเพิ่มอาหารหรือเครื่องดื่มได้เลย|No menu yet. Add food or drinks now.
+left|ເຫຼືອ|เหลือ|Left
+pre|ພິມໃບແຈ້ງຍອດ|พิมพ์ใบแจ้งยอด|Print pre-bill
+preT|ໃບແຈ້ງຍອດ (ຍັງບໍ່ທັນຈ່າຍ)|ใบแจ้งยอด (ยังไม่ชำระ)|Pre-bill (not paid)
+check|ຄິດເງິນ|คิดเงิน|Check out
+back|ກັບຄືນ|ย้อนกลับ|Back
+disc|ສ່ວນຫຼຸດ (ຈຳນວນເງິນ ຫຼື %)|ส่วนลด (จำนวนเงินหรือ %)|Discount (amount or %)
+discL|ສ່ວນຫຼຸດ|ส่วนลด|Discount
+paidby|ຈ່າຍດ້ວຍ|ชำระด้วย|Paid by
+cash|ເງິນສົດ|เงินสด|Cash
+bank|ເງິນໂອນ|เงินโอน|Transfer
+credit|ຕິດໜີ້|ค้างชำระ|On credit
+recv|ຮັບເງິນມາ|รับเงินมา|Cash received
+change|ເງິນທອນ|เงินทอน|Change
+short|ເງິນຍັງບໍ່ພໍ|เงินยังไม่พอ|Not enough cash
+needcust|ບິນຕິດໜີ້ຕ້ອງໃສ່ຊື່ລູກຄ້າ|บิลค้างชำระต้องใส่ชื่อลูกค้า|A credit bill needs a customer name
+confirm|ຢືນຢັນ ແລະ ອອກບິນ|ยืนยันและออกบิล|Confirm and issue bill
+empty|ຍັງບໍ່ມີລາຍການໃນບິນ|ยังไม่มีรายการในบิล|Nothing on this bill yet
+billno|ເລກບິນ|เลขที่บิล|Bill no.
+time|ເວລາ|เวลา|Time
+date|ວັນທີ|วันที่|Date
+table|ໂຕະ|โต๊ะ|Table
+amount|ຈຳນວນເງິນ|จำนวนเงิน|Amount
+status|ສະຖານະ|สถานะ|Status
+paid|ຈ່າຍແລ້ວ|ชำระแล้ว|Paid
+voided|ຍົກເລີກແລ້ວ|ยกเลิกแล้ว|Void
+owe|ຄ້າງຈ່າຍ|ค้างชำระ|Owing
+findbill|ຄົ້ນຫາ: ເລກບິນ, ລູກຄ້າ, ໂຕະ|ค้นหา: เลขบิล ลูกค้า โต๊ะ|Search: bill no., customer, table
+all|ທັງໝົດ|ทั้งหมด|All
+nofind|ບໍ່ພົບລາຍການໃນຊ່ວງນີ້|ไม่พบรายการในช่วงนี้|Nothing found in this period
+print|ພິມບິນ|พิมพ์บิล|Print bill
+png|ບັນທຶກຮູບບິນ|บันทึกรูปบิล|Save bill image
+pngNote|ໃນໜ້ານີ້ກົດພິມໂດຍກົງບໍ່ໄດ້: ບັນທຶກຮູບ ແລ້ວພິມ ຫຼື ສົ່ງໃຫ້ລູກຄ້າ. ຖ້າເປີດເປັນໄຟລ໌ HTML ຈະມີປຸ່ມພິມ.|หน้านี้สั่งพิมพ์โดยตรงไม่ได้: บันทึกรูปแล้วพิมพ์หรือส่งให้ลูกค้า ถ้าเปิดเป็นไฟล์ HTML จะมีปุ่มพิมพ์|This page cannot print directly: save the image, then print or send it. The HTML file version has a print button.
+collect|ຮັບຊຳລະໜີ້|รับชำระหนี้|Receive payment
+voidB|ຍົກເລີກບິນ|ยกเลิกบิล|Void bill
+reason|ເຫດຜົນ|เหตุผล|Reason
+voidN|ບິນຍັງຢູ່ໃນປະຫວັດ ແຕ່ບໍ່ນັບໃນລາຍງານ. ສິນຄ້າຈະກັບເຂົ້າສະຕ໋ອກ.|บิลยังอยู่ในประวัติแต่ไม่นับในรายงาน สินค้าจะกลับเข้าสต็อก|The bill stays in history but leaves the reports. Goods return to stock.
+addout|ຈົດລາຍຈ່າຍ|จดรายจ่าย|Add expense
+addin|ຈົດລາຍຮັບອື່ນ|จดรายรับอื่น|Add other income
+cin|ເງິນເຂົ້າ|เงินเข้า|Money in
+cout|ເງິນອອກ|เงินออก|Money out
+cnet|ເຫຼືອສຸດທິ|คงเหลือสุทธิ|Net movement
+cat|ໝວດ|หมวด|Category
+note|ໝາຍເຫດ|หมายเหตุ|Note
+frombills|ຮັບຈາກບິນ|รับจากบิล|Received from bills
+noncash|ບໍ່ແມ່ນເງິນສົດ|ไม่ใช่เงินสด|Non-cash
+rent|ຄ່າເຊົ່າຮ້ານ|ค่าเช่าร้าน|Rent
+elec|ຄ່າໄຟຟ້າ|ค่าไฟฟ้า|Electricity
+water|ຄ່ານ້ຳ|ค่าน้ำ|Water
+wage|ເງິນເດືອນພະນັກງານ|เงินเดือนพนักงาน|Wages
+repair|ບຳລຸງໂຕະ, ຜ້າ, ໄມ້ຄິວ, ຊອກ|ดูแลโต๊ะ ผ้า ไม้คิว ชอล์ก|Table care, cloth, cues, chalk
+net|ອິນເຕີເນັດ, ໂທລະທັດ|อินเทอร์เน็ต โทรทัศน์|Internet, TV
+tax|ພາສີ, ຄ່າທຳນຽມ|ภาษี ค่าธรรมเนียม|Taxes, fees
+ads|ໂຄສະນາ, ງານແຂ່ງຂັນ|โฆษณา งานแข่งขัน|Advertising, events
+othx|ລາຍຈ່າຍອື່ນ|รายจ่ายอื่น|Other expense
+buy|ຊື້ສິນຄ້າເຂົ້າສະຕ໋ອກ|ซื้อสินค้าเข้าสต็อก|Stock purchase
+asset|ຊື້ຊັບສິນ (ໂຕະ, ແອ, ຕູ້ເຢັນ)|ซื้อทรัพย์สิน (โต๊ะ แอร์ ตู้เย็น)|Equipment (tables, aircon, fridge)
+draw|ເຈົ້າຂອງຖອນເງິນ|เจ้าของถอนเงิน|Owner withdrawal
+othi|ລາຍຮັບອື່ນ|รายรับอื่น|Other income
+comp|ຄ່າສະໝັກແຂ່ງຂັນ|ค่าสมัครแข่งขัน|Competition fees
+cue|ໃຫ້ເຊົ່າໄມ້ຄິວ, ຕູ້ຝາກ|ให้เช่าไม้คิว ตู้ฝาก|Cue and locker rental
+cap|ເຈົ້າຂອງເພີ່ມທຶນ|เจ้าของเพิ่มทุน|Owner capital
+adj|ປັບສະຕ໋ອກ (ເສຍ, ຂາດ, ເກີນ)|ปรับสต็อก (เสีย ขาด เกิน)|Stock adjustment
+prod|ສິນຄ້າ|สินค้า|Product
+qty|ຈຳນວນ|จำนวน|Quantity
+buyhint|ລາຄາທັງໝົດທີ່ຈ່າຍ. ລະບົບຈະເພີ່ມສະຕ໋ອກ ແລະ ຄິດຕົ້ນທຶນສະເລ່ຍໃຫ້.|ราคารวมที่จ่าย ระบบจะเพิ่มสต็อกและคิดต้นทุนเฉลี่ยให้|Total price paid. Stock and average cost update by themselves.
+addprod|ເພີ່ມເມນູໃໝ່|เพิ่มเมนูใหม่|New menu item
+price|ລາຄາຂາຍ|ราคาขาย|Price
+cost|ຕົ້ນທຶນ|ต้นทุน|Cost
+instock|ຍັງເຫຼືອ|คงเหลือ|In stock
+low|ເຕືອນເມື່ອເຫຼືອບໍ່ເກີນ|เตือนเมื่อเหลือไม่เกิน|Warn at or below
+lowL|ໃກ້ໝົດ|ใกล้หมด|Low
+value|ມູນຄ່າສະຕ໋ອກ|มูลค่าสต็อก|Stock value
+buyB|ເພີ່ມສະຕ໋ອກ|เพิ่มสต็อก|Add stock
+out|ໝົດແລ້ວ|หมดแล้ว|Out of stock
+outT|ໝົດແລ້ວ, ແຕະເພື່ອເພີ່ມ|หมดแล้ว แตะเพื่อเพิ่ม|Out, tap to add
+alertT|ຕ້ອງເພີ່ມສະຕ໋ອກ|ต้องเพิ่มสต็อก|Needs restocking
+addq|ຈຳນວນທີ່ເພີ່ມເຂົ້າ|จำนวนที่เพิ่มเข้า|Quantity added
+newq|ຫຼັງເພີ່ມຈະມີ|หลังเพิ่มจะมี|After adding
+paidT|ເງິນທີ່ຈ່າຍຊື້ທັງໝົດ (₭)|เงินที่จ่ายซื้อทั้งหมด (₭)|Total paid (₭)
+paidN|ຖ້າໃສ່ຈຳນວນເງິນ ລະບົບຈະຈົດລາຍຈ່າຍ ແລະ ຄິດຕົ້ນທຶນໃຫ້. ຖ້າເປັນອາຫານເຮັດເອງ ໃຫ້ເວັ້ນຫວ່າງໄວ້.|ถ้าใส่จำนวนเงิน ระบบจะจดรายจ่ายและคิดต้นทุนให้ ถ้าเป็นอาหารทำเองให้เว้นว่างไว้|With an amount, the expense and unit cost are recorded for you. Leave it empty for dishes you make.
+noprod|ເພີ່ມອາຫານ, ເຄື່ອງດື່ມ ຫຼື ເຂົ້າໜົມ ເພື່ອຂາຍໃສ່ບິນໂຕະ.|เพิ่มอาหาร เครื่องดื่ม หรือขนม เพื่อขายลงบิลโต๊ะ|Add food, drinks or snacks to sell on table bills.
+stockN|ຖ້າແກ້ຈຳນວນ, ສ່ວນຕ່າງຈະລົງບັນຊີເປັນ "ປັບສະຕ໋ອກ".|ถ้าแก้จำนวน ส่วนต่างจะลงบัญชีเป็น "ปรับสต็อก"|Changing the count books the difference as a stock adjustment.
+from|ແຕ່ວັນທີ|ตั้งแต่วันที่|From
+to|ຫາວັນທີ|ถึงวันที่|To
+pl|ກຳໄລ-ຂາດທຶນ|กำไร-ขาดทุน|Profit and loss
+netrev|ລາຍຮັບຈາກການຂາຍ (Revenue)|รายได้จากการขาย (Revenue)|Net sales revenue
+cogs|ຕົ້ນທຶນສິນຄ້າທີ່ຂາຍ (COGS)|ต้นทุนสินค้าที่ขาย (COGS)|Cost of goods sold
+gp|ກຳໄລຂັ້ນຕົ້ນ|กำไรขั้นต้น|Gross profit
+np|ກຳໄລສຸດທິ|กำไรสุทธิ|Net profit
+nl|ຂາດທຶນສຸດທິ|ขาดทุนสุทธิ|Net loss
+plN|ນັບບິນຕິດໜີ້ເປັນລາຍຮັບໃນວັນອອກບິນ. ຊື້ສິນຄ້າ, ຊື້ຊັບສິນ ແລະ ເງິນເຈົ້າຂອງ ບໍ່ນັບເປັນລາຍຈ່າຍ. ຍັງບໍ່ຫັກຄ່າຫຼຸ້ຍຫ້ຽນຊັບສິນ.|นับบิลค้างชำระเป็นรายได้ในวันออกบิล การซื้อสินค้า ซื้อทรัพย์สิน และเงินเจ้าของไม่นับเป็นค่าใช้จ่าย ยังไม่หักค่าเสื่อมราคา|Credit bills count as revenue on the bill date. Stock, equipment and owner money are not expenses. Depreciation is not deducted.
+cf|ເງິນເຂົ້າ-ອອກ|เงินเข้า-ออก|Cash movement
+daily|ຍອດຂາຍລາຍວັນ|ยอดขายรายวัน|Sales by day
+monthly|ຍອດຂາຍລາຍເດືອນ|ยอดขายรายเดือน|Sales by month
+bytable|ຄ່າໂຕະແຍກຕາມໂຕະ|ค่าโต๊ะแยกตามโต๊ะ|Table charges by table
+top|ສິນຄ້າຂາຍດີ|สินค้าขายดี|Best sellers
+debt|ລູກໜີ້ທັງໝົດ|ลูกหนี้ทั้งหมด|Customers owing
+nodebt|ບໍ່ມີລູກຄ້າຕິດໜີ້|ไม่มีลูกค้าค้างชำระ|Nobody owes money
+hrs|ຊມ|ชม.|h
+mins|ນາທີ|นาที|min
+csv|ດາວໂຫຼດ CSV (ເປີດດ້ວຍ Excel)|ดาวน์โหลด CSV (เปิดด้วย Excel)|Download CSV (opens in Excel)
+closeday|ປິດຍອດເງິນສົດປະຈຳວັນ|ปิดยอดเงินสดประจำวัน|Daily cash count
+float|ເງິນທອນຕອນເປີດຮ້ານ|เงินทอนตอนเปิดร้าน|Opening float
+expect|ເງິນສົດທີ່ຄວນມີ|เงินสดที่ควรมี|Expected cash
+counted|ເງິນສົດທີ່ນັບໄດ້|เงินสดที่นับได้|Counted cash
+diff|ສ່ວນຕ່າງ|ส่วนต่าง|Difference
+shopname|ຊື່ຮ້ານ|ชื่อร้าน|Shop name
+phone|ເບີໂທ|เบอร์โทร|Phone
+addr|ທີ່ຢູ່|ที่อยู่|Address
+foot|ຂໍ້ຄວາມທ້າຍບິນ|ข้อความท้ายบิล|Footer on bill
+paper|ຂະໜາດເຈ້ຍພິມ|ขนาดกระดาษพิมพ์|Paper width
+qr|ຮູບ QR ຮັບເງິນໂອນ (ພິມທ້າຍບິນ)|รูป QR รับเงินโอน (พิมพ์ท้ายบิล)|Payment QR image (printed on bill)
+qrdel|ເອົາ QR ອອກ|เอา QR ออก|Remove QR
+step|ປັດເວລາຂຶ້ນເທື່ອລະ (ນາທີ)|ปัดเวลาขึ้นครั้งละ (นาที)|Round time up to (minutes)
+min|ຄິດຂັ້ນຕ່ຳ (ນາທີ)|คิดขั้นต่ำ (นาที)|Minimum charge (minutes)
+rnd|ປັດຄ່າໂຕະໃຫ້ລົງຕົວ (ກີບ)|ปัดค่าโต๊ะให้ลงตัว (กีบ)|Round table charge to (kip)
+cut|ເວລາຕັດມື້ໃໝ່ (ໂມງ)|เวลาตัดวันใหม่ (นาฬิกา)|Business day starts at (hour)
+cutN|ບິນທີ່ອອກຫຼັງທ່ຽງຄືນ ແຕ່ກ່ອນເວລານີ້ ຈະນັບເປັນຍອດຂອງມື້ກ່ອນ.|บิลที่ออกหลังเที่ยงคืนแต่ก่อนเวลานี้ จะนับเป็นยอดของวันก่อน|Bills after midnight but before this hour count for the previous day.
+shopset|ຂໍ້ມູນຮ້ານ ແລະ ບິນ|ข้อมูลร้านและบิล|Shop and bill
+tabset|ໂຕະ ແລະ ລາຄາ|โต๊ะและราคา|Tables and prices
+addtab|ເພີ່ມໂຕະ|เพิ่มโต๊ะ|Add table
+name|ຊື່|ชื่อ|Name
+rate|ລາຄາ/ຊົ່ວໂມງ|ราคา/ชั่วโมง|Price per hour
+frate|ລາຄາ/ເກມ|ราคา/เกม|Price per frame
+backup|ສຳຮອງຂໍ້ມູນ|สำรองข้อมูล|Backup
+bksave|ດາວໂຫຼດໄຟລ໌ສຳຮອງ|ดาวน์โหลดไฟล์สำรอง|Download backup
+bkload|ກູ້ຄືນຈາກໄຟລ໌ສຳຮອງ|กู้คืนจากไฟล์สำรอง|Restore from backup
+bkN|ການກູ້ຄືນຈະຂຽນທັບລາຍການທີ່ມີລະຫັດດຽວກັນ.|การกู้คืนจะเขียนทับรายการที่มีรหัสเดียวกัน|Restoring overwrites records with the same id.
+bkLocal|ຂໍ້ມູນຢູ່ໃນບຣາວເຊີຂອງເຄື່ອງນີ້ເທົ່ານັ້ນ. ຄວນດາວໂຫຼດໄຟລ໌ສຳຮອງທຸກອາທິດ.|ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรดาวน์โหลดไฟล์สำรองทุกสัปดาห์|Data lives only in this browser. Download a backup every week.
+setupT|ຕັ້ງຮ້ານຂອງທ່ານ|ตั้งร้านของคุณ|Set up your hall
+setupS|ໃສ່ຂໍ້ມູນພື້ນຖານ ແລ້ວເລີ່ມເປີດໂຕະໄດ້ເລີຍ. ແກ້ໄຂພາຍຫຼັງໄດ້ໃນໜ້າຕັ້ງຄ່າ.|ใส่ข้อมูลพื้นฐานแล้วเริ่มเปิดโต๊ะได้เลย แก้ไขภายหลังได้ในหน้าตั้งค่า|Enter the basics and start opening tables. You can change them later in Settings.
+ntab|ມີຈັກໂຕະ|มีกี่โต๊ะ|How many tables
+begin|ເລີ່ມໃຊ້ງານ|เริ่มใช้งาน|Start
+trydemo|ລອງເບິ່ງດ້ວຍຂໍ້ມູນຕົວຢ່າງ|ลองดูด้วยข้อมูลตัวอย่าง|Try with sample data
+demoT|ຂໍ້ມູນຕົວຢ່າງ: ລອງກົດໄດ້ທຸກຢ່າງ, ບໍ່ມີຫຍັງຖືກບັນທຶກ.|ข้อมูลตัวอย่าง: ลองกดได้ทุกอย่าง ไม่มีอะไรถูกบันทึก|Sample data: try anything, nothing is saved.
+demoB|ຕັ້ງຮ້ານຈິງ|ตั้งร้านจริง|Use for real
+saved|ບັນທຶກແລ້ວ|บันทึกแล้ว|Saved
+err|ບັນທຶກບໍ່ສຳເລັດ. ກວດອິນເຕີເນັດ ແລ້ວລອງອີກ.|บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง|Could not save. Check the connection and try again.
+full|ບ່ອນເກັບຂໍ້ມູນເຕັມ. ດາວໂຫຼດໄຟລ໌ສຳຮອງກ່ອນ.|ที่เก็บข้อมูลเต็ม ดาวน์โหลดไฟล์สำรองก่อน|Storage is full. Download a backup first.
+nodb|ເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນບໍ່ໄດ້. ເປີດໜ້ານີ້ຄືນ ຫຼື ລອງເບິ່ງຂໍ້ມູນຕົວຢ່າງ.|เชื่อมต่อที่เก็บข้อมูลไม่ได้ เปิดหน้านี้ใหม่หรือลองดูข้อมูลตัวอย่าง|Storage is unreachable. Open the page again, or look at the sample data.
+slow|ຍັງເຊື່ອມຕໍ່ຂໍ້ມູນບໍ່ໄດ້, ກຳລັງລອງຕໍ່…|ยังเชื่อมต่อข้อมูลไม่ได้ กำลังลองต่อ…|Cannot reach the data yet, still trying…
+need|ກະລຸນາໃສ່ຂໍ້ມູນໃຫ້ຄົບ|กรุณาใส่ข้อมูลให้ครบ|Please fill in everything required
+busyT|ໂຕະນີ້ກຳລັງຫຼິ້ນຢູ່, ລຶບບໍ່ໄດ້|โต๊ะนี้กำลังเล่นอยู่ ลบไม่ได้|This table is in play and cannot be deleted
+badfile|ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ສຳຮອງ|ไฟล์นี้ไม่ใช่ไฟล์สำรอง|This is not a backup file
+scan|ສະແກນເພື່ອໂອນເງິນ|สแกนเพื่อโอนเงิน|Scan to pay
+thanks|ຂອບໃຈທີ່ໃຊ້ບໍລິການ|ขอบคุณที่ใช้บริการ|Thank you
+inv|ໃບຮັບເງິນ|ใบเสร็จรับเงิน|Receipt
+invC|ໃບບິນຕິດໜີ້|ใบค้างชำระ|Credit bill`.split('\n').forEach(l=>{const a=l.split('|');T[a[0]]=a.slice(1)});
+/* ---------- ເຄື່ອງມື ---------- */
+const $=(q,r=document)=>r.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let lang=+(ls('snk-lang')||0)||0;
+const t=k=>T[k]?.[lang]??k,num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isFinite(n)?n:0},R=Math.round;
+const fm=n=>R(n).toLocaleString('en-US'),neg=n=>n<0?`(${fm(-n)})`:fm(n),kip=n=>fm(n)+' ₭';
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dOf=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},addD=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return iso(d)};
+const dm=s=>s.split('-').reverse().join('/'),hm=ts=>{const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const clock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const dur=m=>Math.floor(m/60)+' '+t('hrs')+' '+p2(R(m%60))+' '+t('mins');
+let tt;const toast=m=>{const o=$('#toast');o.textContent=m;try{if(o.matches(':popover-open'))o.hidePopover();o.showPopover()}catch(e){}clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)};
+const vals=o=>Object.values(o||{}),byName=(a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true});
+/* ---------- ຂໍ້ມູນ ---------- */
+const blank=()=>({config:{},tables:{},products:{},sessions:{},days:{}});
+let S=blank(),be=null,view='home',ready=false,rng={p:'today'},flt={q:'',s:'all'};
+const inC=!!window.claude?.use,COLS=['config','tables','products','sessions','days'];
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==='object'?merge(o[k],b[k]):b[k];return o};
+const apply=(p,d,m)=>{const[c,i]=p.split('/');if(d===null)delete S[c][i];else S[c][i]=m&&S[c][i]?merge(S[c][i],d):d};
+let q=Promise.resolve();
+const wr=f=>{const r=q.then(f);q=r.catch(()=>{});return r};
+const clean=o=>JSON.parse(JSON.stringify(o));
+const put=(p,d)=>wr(async()=>{d=clean(d);await be.put(p,d);apply(p,d);fill()}),patch=(p,d)=>wr(async()=>{d=clean(d);await be.patch(p,d);apply(p,d,1);fill()}),del=p=>wr(async()=>{await be.del(p);apply(p,null);fill()});
+const memBE={put:async()=>{},patch:async()=>{},del:async()=>{}};
+async function idbBE(){
+ const db=await new Promise((ok,no)=>{const r=indexedDB.open('snooker-shop',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const tx=(f,mode='readwrite')=>new Promise((ok,no)=>{const x=db.transaction('kv',mode),r=f(x.objectStore('kv'));x.oncomplete=()=>ok(r?.result);x.onerror=x.onabort=()=>no(x.error)});
+ const ks=await tx(s=>s.getAllKeys(),'readonly'),vs=await tx(s=>s.getAll(),'readonly');ks.forEach((k,i)=>apply(k,vs[i]));
+ return{put:(p,d)=>tx(s=>s.put(d,p)),del:p=>tx(s=>s.delete(p)),patch:(p,d)=>tx(s=>{const g=s.get(p);g.onsuccess=()=>s.put(g.result?merge(g.result,d):d,p)})};
+}
+function dbBE(db){
+ const got={};let done=false;
+ const slow=setTimeout(()=>{if(!done)$('#main').innerHTML=`<section class="w"><p>${t('slow')}</p><p><button data-a="demo">${t('trydemo')}</button></p></section>`},10000);
+ const B={put:(p,d)=>db.doc(p).set(d),del:p=>db.doc(p).delete(),patch:async(p,d)=>{try{await db.doc(p).update(d)}catch(e){if(e.code!=='invalid_argument')throw e;const g=await db.doc(p).get();if(g.exists)throw e;await db.doc(p).set(d)}}};
+ COLS.forEach(c=>{const qy=c==='days'?db.collection(c).orderBy('day','desc').limit(400):db.collection(c);
+  qy.onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());real[c]=o;if(!s.metadata.fromCache)got[c]=1;if(be===B)S=real;
+   if(!done&&COLS.every(k=>got[k])){done=true;clearTimeout(slow);if(!be){be=B;S=real;start()}realBE=B}else if(done&&be===B)fill()},e=>{clearTimeout(slow);if(!done&&!be)noStore();else if(be===B)toast(t('err'))})});
+}
+let real=blank(),realBE=null;
+const noStore=()=>{$('#main').innerHTML=`<section class="w" style="display:grid;gap:16px"><h1>${t('shopname')}</h1><p>${t('nodb')}</p><p><button class="y" data-a="demo">${t('trydemo')}</button></p></section>`};
+/* ---------- ການຄິດໄລ່ ---------- */
+const cfg=()=>({name:'',phone:'',addr:'',foot:'',paper:80,step:1,min:0,rnd:1000,cut:5,qr:'',...S.config.shop});
+const biz=ts=>{const d=new Date(ts);d.setHours(d.getHours()-cfg().cut);return iso(d)},tday=()=>biz(Date.now());
+const ms=(s,now=Date.now())=>(s.pausedAt||now)-s.start-(s.pausedMs||0);
+const mins=(s,now)=>{const c=cfg(),m=Math.max(1,Math.floor(ms(s,now)/60000)),st=Math.max(1,c.step);return Math.max(c.min,Math.ceil(m/st)*st)};
+const fee=(s,now)=>s.mode==='hour'?R(mins(s,now)/60*s.rate/(cfg().rnd||1))*(cfg().rnd||1):s.mode==='frame'?s.frames*s.frate:0;
+const goods=x=>vals(x.items).reduce((a,i)=>a+i.price*i.qty,0);
+const discOf=(d,g)=>{d=String(d||'').trim();const n=Math.max(0,num(d));return Math.min(g,R(d.endsWith('%')?g*n/100:n))};
+const paidOf=b=>(b.pays||[]).reduce((a,p)=>a+p.amt,0),dueOf=b=>b.void?0:b.total-paidOf(b);
+const allB=()=>vals(S.days).flatMap(d=>vals(d.b)),allE=()=>vals(S.days).flatMap(d=>vals(d.e)).filter(e=>!e.del);
+const findB=id=>allB().find(b=>b.id===id);
+const allL=()=>vals(S.days).flatMap(d=>vals(d.l)),unseen=()=>allL().filter(l=>!l.seen),sidOf=s=>s.sid||(s.start?(s.id||'')+'-'+s.start:''),logsOf=b=>{const i=b.sid;return i?allL().filter(l=>l.sid===i):[]};
+const pend=s=>Object.entries(s?.items||{}).filter(([,i])=>i.qty>(i.ok||0));
+const addL=o=>{const id=uid(),day=tday();return patch('days/'+day,{day,l:{[id]:{id,day,t:Date.now(),...o}}})};
+async function lock(x){const s=S.sessions[x];if(!pend(s).length)return false;const n=Date.now(),items={};for(const k in s.items)items[k]={...s.items[k],...(s.items[k].qty>(s.items[k].ok||0)?{ok:s.items[k].qty,at:n}:{})};await put('sessions/'+x,{...s,sid:sidOf(s),items});return true}
+const OUT={rent:'x',elec:'x',water:'x',wage:'x',repair:'x',net:'x',tax:'x',ads:'x',othx:'x',ingr:'x',buy:'stock',asset:'asset',draw:'eq'},IN={othi:'inc',comp:'inc',cue:'inc',cap:'eq'};
+function calc(a,b){
+ const r={fee:0,goods:0,disc:0,cogs:0,inc:{},x:{},adj:0,cashIn:0,cashOut:0,bankIn:0,bankOut:0,billIn:0,move:{},cg:{},miss:[],by:{},tb:{},top:{},n:0},inr=d=>d>=a&&d<=b;
+ for(const k of allB()){if(k.void)continue;
+  if(inr(k.day)){r.n++;r.fee+=k.fee;r.goods+=goods(k);r.disc+=k.disc;r.by[k.day]=(r.by[k.day]||0)+k.total;
+   for(const[id,i]of Object.entries(k.items||{})){r.cogs+=i.cost*i.qty;(r.cg[i.name]??={q:0,c:0}).q+=i.qty;r.cg[i.name].c+=i.cost*i.qty;if(!i.cost&&S.products[id]&&trk(S.products[id])&&!r.miss.includes(id))r.miss.push(id);const o=r.top[i.name]??={q:0,v:0};o.q+=i.qty;o.v+=i.price*i.qty}
+   if(k.mode!=='none'){const o=r.tb[k.table]??={v:0,m:0};o.v+=k.fee;o.m+=k.mins||0}}
+  for(const p of k.pays||[])if(inr(p.day)){r.billIn+=p.amt;r[p.m+'In']+=p.amt}}
+ for(const e of allE()){if(!inr(e.day))continue;
+  if(e.cat==='adj'){r.adj+=e.amt;continue}
+  const k=e.dir==='in'?IN[e.cat]:OUT[e.cat];r[e.m+(e.dir==='in'?'In':'Out')]+=e.amt;r.move[e.cat]=(r.move[e.cat]||0)+e.amt;
+  if(k==='inc')r.inc[e.cat]=(r.inc[e.cat]||0)+e.amt;if(k==='x')r.x[e.cat]=(r.x[e.cat]||0)+e.amt}
+ const sum=o=>vals(o).reduce((a,v)=>a+v,0);r.rev=r.fee+r.goods-r.disc;r.gp=r.rev-r.cogs;r.np=r.gp+sum(r.inc)-sum(r.x)-r.adj;r.in=r.cashIn+r.bankIn;r.out=r.cashOut+r.bankOut;r.outC=r.out-(r.move.buy||0)+r.cogs+r.adj;return r;
+}
+const span=()=>{const n=tday(),d=dOf(n);switch(rng.p){case'yest':return[addD(n,-1),addD(n,-1)];case'd7':return[addD(n,-6),n];case'month':return[n.slice(0,8)+'01',n];case'lmonth':return[iso(new Date(d.getFullYear(),d.getMonth()-1,1)),iso(new Date(d.getFullYear(),d.getMonth(),0))];case'c':return[rng.a,rng.b];default:return[n,n]}};
+const resv=id=>vals(S.sessions).reduce((a,x)=>a+(x.items?.[id]?.qty||0),0),avail=p=>p.stock-resv(p.id),lvl=p=>!trk(p)?'':avail(p)<=0?'out':avail(p)<=p.low?'low':'',lvlT=p=>lvl(p)==='out'?t('out'):t('lowL')+', '+t('left')+' '+fm(avail(p));
+const trk=p=>p?.track!==false,CATS=['food','drink','beer','snack','gear','other'],catN=c=>CATS.includes(c)?t(c):c,pcat=p=>p.cat||'other';
+const catsIn=l=>[...CATS,...[...new Set(l.map(pcat))].filter(c=>!CATS.includes(c)).sort()].filter(c=>l.some(p=>pcat(p)===c));
+let mcat='',mq='';
+const SUG=[['food',0,'ເຂົ້າຜັດ|ข้าวผัด|Fried rice','ຕຳໝາກຫຸ່ງ|ส้มตำ|Papaya salad','ເຝີ|เฝอ|Noodle soup','ໝີ່ຜັດ|หมี่ผัด|Fried noodles','ໄກ່ທອດ|ไก่ทอด|Fried chicken','ລາບ|ลาบ|Laab','ມັນຝຣັ່ງທອດ|เฟรนช์ฟรายส์|French fries','ໄສ້ກອກທອດ|ไส้กรอกทอด|Fried sausage'],['drink',1,'ນ້ຳດື່ມ|น้ำดื่ม|Water','ນ້ຳອັດລົມ|น้ำอัดลม|Soft drink','ເຄື່ອງດື່ມຊູກຳລັງ|เครื่องดื่มชูกำลัง|Energy drink'],['drink',0,'ນ້ຳກ້ອນ|น้ำแข็ง|Ice','ກາເຟເຢັນ|กาแฟเย็น|Iced coffee','ຊາເຢັນ|ชาเย็น|Iced tea','ນ້ຳໝາກໄມ້ປັ່ນ|น้ำผลไม้ปั่น|Fruit shake'],['beer',1,'ເບຍແກ້ວ|เบียร์ขวด|Beer, bottle','ເບຍກະປ໋ອງ|เบียร์กระป๋อง|Beer, can'],['snack',1,'ເຂົ້າໜົມຖົງ|ขนมถุง|Crisps','ຖົ່ວ|ถั่ว|Peanuts']].flatMap(([c,k,...n])=>n.map(x=>({c,k,n:x.split('|')})));
+/* ---------- ໜ້າຕ່າງໆ ---------- */
+const seg=(n,o,v)=>`<div class="seg">${o.map(([k,l])=>`<label><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${k===v?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+const inp=(id,l,v='',x='')=>`<label for="${id}">${l}<input id="${id}" name="${id}" value="${esc(v)}" ${x}></label>`,money=(id,l,v='',x='')=>inp(id,l,v===''?'':fm(v),'inputmode="numeric" data-money autocomplete="off" '+x);
+const rngBar=()=>{const[a,b]=span();return`<div class="row" style="align-items:end"><div>${seg('rng',['today','yest','d7','month','lmonth'].map(k=>[k,t(k)]),rng.p)}</div><div class="row"><label for="ra">${t('from')}<input type="date" id="ra" value="${a}"></label><label for="rb">${t('to')}<input type="date" id="rb" value="${b}"></label></div></div>`};
+const tbl=(h,rows,cls='stack')=>`<table class="${cls}"><thead><tr>${h.map(x=>`<th class="${x[1]||''}">${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(([at,...c])=>`<tr ${at}>${c.map((x,i)=>`<td class="${h[i][1]||''}" data-l="${h[i][0]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const stat=b=>stat0(b)+(logsOf(b).some(l=>l.k!=='lv')?` <b class="red sm">(${t('edited')})</b>`:'');
+const stat0=b=>b.void?`<span class="mute">${t('voided')}</span>`:dueOf(b)>0?`<b class="red">${t('owe')} ${kip(dueOf(b))}</b>`:`<span class="ok">${t((b.pays||[])[0]?.m==='bank'?'bank':'cash')}</span>`;
+const billTbl=l=>tbl([[t('billno')],[t('time')],[t('table')],[t('cust')],[t('total'),'r'],[t('status')]],l.map(b=>[`data-a="bill" data-x="${esc(b.id)}" tabindex="0"`,esc(b.no),dm(b.day).slice(0,5)+' '+hm(b.end),esc(b.mode==='none'?t('counter'):b.table),esc(b.cust),b.void?`<s>${kip(b.total)}</s>`:kip(b.total),stat(b)]));
+const C=['#c8142c','#c8142c','#c8142c','#c8142c','#ffd22e','#1c4fc4','#f08bb0','#111','#7a3f1d','#fff'];
+const balls=(on,seed)=>{let o='';if(!on){for(let r=0;r<4;r++)for(let i=0;i<=r;i++)o+=ball(38+r*12,50+(i-r/2)*13,C[0]);o+=ball(88,50,'#111')}else{let h=[...seed].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);C.forEach((c,i)=>{h=(h*1103515245+12345)&0x7fffffff;const x=12+(i%5)*19+(h%8),y=18+Math.floor(i/5)*38+((h>>8)%22);o+=ball(x,y,c)})}return`<svg viewBox="0 0 110 100" aria-hidden="true">${o}</svg>`},ball=(x,y,c)=>`<ellipse cx="${x+1.5}" cy="${y+2.5}" rx="6" ry="5.5" fill="#04301f" opacity=".5"/><circle cx="${x}" cy="${y}" r="5.8" fill="${c}"/><circle cx="${x-1.8}" cy="${y-2}" r="1.5" fill="#fff" opacity=".8"/>`;
+const missB=(ids,k)=>ids.length?`<div class="row sp" style="border:2px solid var(--red);background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:12px"><span><b class="red">${t(k)}: ${ids.length}</b><br>${ids.map(i=>esc(S.products[i].name)).join(', ')}</span><button class="y" data-a="costs">${t('setcost')}</button></div>`:'',noCost=()=>vals(S.products).filter(p=>trk(p)&&!p.cost).sort(byName);
+const V={
+home:{shell:()=>`<section class="band"><div class="w"><div class="row sp"><div class="fig" id="hf"></div><div class="row"><button class="y" data-a="sess" data-x="counter">${t('counter')}</button><button data-a="entry" data-x="out">${t('addout')}</button></div></div><div id="hl"></div><div id="hall"></div></div></section><section class="w"><h2>${t('recent')}</h2><div id="hb"></div></section>`,
+ fill(){const ts=vals(S.tables).sort(byName),ss=vals(S.sessions),d=tday(),r=calc(d,d);
+  $('#hf').innerHTML=`<div><span class="mute">${t('inuse')}</span><b>${ss.filter(s=>s.mode!=='none').length} / ${ts.length}</b></div><div><span class="mute">${t('salesToday')}</span><b>${kip(r.rev)}</b></div><div><span class="mute">${t('running')}</span><b data-k="sum"></b></div>`;
+  const un=unseen().length;$('#hl').innerHTML=un?`<div class="row sp" style="margin-top:16px;background:#fff;color:#8f0d22;border-radius:10px;padding:10px 16px"><b>${t('newlog')}: ${un}</b><button class="y" data-a="log">${t('see')}</button></div>`:'';
+  $('#hall').innerHTML=ts.map(x=>{const s=S.sessions[x.id];return`<button class="tb ${s?s.pausedAt?'hold':'on':''}" data-a="${s?'sess':'open'}" data-x="${esc(x.id)}"><i></i><i></i><i></i><i></i><i></i><i></i>${balls(s,x.id+(s?.start||''))}<b>${esc(x.name)}</b>${s?`<span class="clk" data-k="clk" data-i="${esc(x.id)}"></span><span><strong data-k="tot" data-i="${esc(x.id)}"></strong></span><span class="sm">${[s.pausedAt?t('paused'):t('start')+' '+hm(s.start),s.mode==='frame'?s.frames+' '+t('frame'):'',esc(s.cust),pend(s).length?t('unsaved'):''].filter(Boolean).join(', ')}</span>`:`<span>${t('free')}</span><span class="sm" style="margin-top:34px">${t('tapopen')}</span>`}</button>`}).join('')||`<p>${t('addtab')}: ${t('set')}</p>`;
+  const l=allB().sort((a,b)=>b.end-a.end).slice(0,6);$('#hb').innerHTML=l.length?billTbl(l):`<p class="mute">${t('nobill')}</p>`;tick()}},
+bills:{shell:()=>`<section class="w" style="display:grid;gap:16px"><h1>${t('bills')}</h1>${rngBar()}<div class="row"><div style="flex:1 1 260px"><input id="bq" placeholder="${t('findbill')}" aria-label="${t('findbill')}" value="${esc(flt.q)}"></div>${seg('bs',[['all',t('all')],['owe',t('owe')],['void',t('voided')]],flt.s)}</div><div id="bl"></div></section>`,
+ fill(){const[a,b]=span(),z=flt.q.toLowerCase(),l=allB().filter(k=>(flt.s==='owe'?dueOf(k)>0:k.day>=a&&k.day<=b&&(flt.s!=='void'||k.void))&&(!z||(k.no+' '+(k.cust||'')+' '+k.table).toLowerCase().includes(z))).sort((a,b)=>b.end-a.end),ok=l.filter(k=>!k.void);
+  $('#bl').innerHTML=l.length?`<p><b>${ok.length} ${t('bills')}, ${kip(ok.reduce((s,k)=>s+k.total,0))}</b></p>`+billTbl(l.slice(0,300)):`<p class="mute">${t('nofind')}</p>`}},
+book:{shell:()=>`<section class="w" style="display:grid;gap:16px"><div class="row sp"><h1>${t('book')}</h1><div class="row"><button class="y" data-a="entry" data-x="out">${t('addout')}</button><button data-a="entry" data-x="in">${t('addin')}</button></div></div>${rngBar()}<div id="bk"></div></section>`,
+ fill(){const[a,b]=span(),r=calc(a,b),dr=dm(a)+(a===b?'':' – '+dm(b)),l=allE().filter(e=>e.day>=a&&e.day<=b).sort((a,b)=>b.day.localeCompare(a.day)||b.t-a.t);
+  $('#bk').innerHTML=`<div class="fig" style="margin-bottom:12px"><div><span class="mute">${t('cin')}</span><b class="ok">${kip(r.in)}</b></div><div><span class="mute">${t('coutC')}</span><b class="red">${kip(r.outC)}</b></div><div><span class="mute">${t('cnet')}</span><b>${neg(r.in-r.outC)} ₭</b></div></div>${missB(r.miss,'missT')}`+tbl([[t('date')],[t('cat')],[t('note')],[t('paidby')],[t('cin'),'r'],[t('cout'),'r']],[...(r.billIn?[['',dr,`<b>${t('frombills')}</b>`,'','',`<b>${fm(r.billIn)}</b>`,'']]:[]),...(vals(r.cg).length?[['',dr,`<b>${t('cogsR')}</b>`,Object.entries(r.cg).map(([n,o])=>`${esc(n)} × ${o.q}: ${fm(o.c)}`).join('<br>'),t('noncash'),'',`<b>${fm(r.cogs)}</b>`]]:[]),...l.map(e=>[`data-a="entryEdit" data-x="${esc(e.day+'/'+e.id)}" tabindex="0"`,dm(e.day),esc(t(e.cat)),esc(e.note),e.cat==='adj'?t('noncash'):t(e.m),e.dir==='in'?fm(e.amt):'',e.dir!=='out'?'':e.cat==='buy'?`<span class="mute">${fm(e.amt)}<br><span class="sm">${t('onsale')}</span></span>`:neg(e.amt)])])+(l.length||r.n||r.billIn?`<p class="sm mute" style="margin-top:12px">${t('bookN')}<br>${t('realout')}: <b>${kip(r.out)}</b></p>`:`<p class="mute">${t('nofind')}</p>`)}},
+stock:{shell:()=>`<section class="w" style="display:grid;gap:16px"><div class="row sp"><h1>${t('stockH')}</h1><div class="row"><button class="y" data-a="prod" data-x="">${t('addprod')}</button><button data-a="bulk" data-x="">${t('bulk')}</button></div></div><div id="st" style="display:grid;gap:28px"></div></section>`,
+ fill(){const l=vals(S.products).sort(byName);const al=l.filter(lvl).sort((a,b)=>avail(a)-avail(b));$('#st').innerHTML=l.length?(al.length?`<div style="background:var(--soft);border:2px solid var(--red);border-radius:12px;padding:14px 16px;display:grid;gap:10px"><h2 class="red">${t('alertT')}: ${al.length}</h2>${al.map(p=>`<div class="row sp"><span><b>${esc(p.name)}</b> <span class="red">${lvlT(p)}</span></span><button class="y" data-a="restock" data-x="${esc(p.id)}">${t('buyB')}</button></div>`).join('')}</div>`:'')+missB(noCost().map(p=>p.id),'missP')+`<div class="fig"><div><span class="mute">${t('value')}</span><b>${kip(l.filter(trk).reduce((a,p)=>a+Math.max(0,p.stock)*p.cost,0))}</b></div></div>`+catsIn(l).map(c=>`<div><h2>${esc(catN(c))}</h2>${tbl([[t('name')],[t('price'),'r'],[t('cost'),'r'],[t('instock'),'r'],['']],l.filter(p=>pcat(p)===c).map(p=>['',`<b>${esc(p.name)}</b>`,fm(p.price),trk(p)?fm(p.cost):'',!trk(p)?`<span class="mute">${t('made')}</span>`:lvl(p)?`<b class="red">${fm(avail(p))}<br>${t(lvl(p)==='out'?'out':'lowL')}</b>`:`<b>${fm(avail(p))}</b>`,`<div class="row"><button data-a="restock" data-x="${esc(p.id)}">${t('buyB')}</button><button data-a="prod" data-x="${esc(p.id)}">${t('edit')}</button><button class="d" data-a="prodDel" data-x="${esc(p.id)}" aria-label="${t('del')} ${esc(p.name)}">${t('del')}</button></div>`]))}</div>`).join(''):`<p class="mute">${t('noprod')}</p>`}},
+rep:{shell:()=>`<section class="w" style="display:grid;gap:20px"><div class="row sp"><h1>${t('rep')}</h1><button data-a="csv">${t('csv')}</button></div>${rngBar()}<div id="rp" style="display:grid;gap:32px"></div><div id="cl"></div></section>`,
+ fill(){const[a,b]=span(),r=calc(a,b),L=(l,v,c='')=>`<tr class="${c}"><td>${l}</td><td class="r">${neg(v)}</td></tr>`;let ks=[];
+  for(let d=a;d<=b&&ks.length<800;d=addD(d,1))ks.push(d);const mon=ks.length>62,g={};ks.forEach(d=>{const k=mon?d.slice(0,7):d;g[k]=(g[k]||0)+(r.by[d]||0)});const ge=Object.entries(g),mx=Math.max(1,...ge.map(x=>x[1]));
+  const tb=Object.entries(r.tb).sort((a,b)=>b[1].v-a[1].v),tm=Math.max(1,...tb.map(x=>x[1].v)),tp=Object.entries(r.top).sort((a,b)=>b[1].v-a[1].v).slice(0,8),pm=Math.max(1,...tp.map(x=>x[1].v)),db=allB().filter(k=>dueOf(k)>0).sort((a,b)=>a.end-b.end);
+  const hb=(n,v,m,x)=>`<div class="hb"><span>${esc(n)}</span><u style="width:${v/m*100}%"></u><span class="r"><b>${fm(v)}</b><br><span class="sm mute">${x}</span></span></div>`;
+  $('#rp').innerHTML=`<div class="fig"><div><span class="mute">${t('netrev')}</span><b>${kip(r.rev)}</b></div><div><span class="mute">${t(r.np<0?'nl':'np')}</span><b class="${r.np<0?'red':'ok'}">${neg(r.np)} ₭</b></div><div><span class="mute">${t('bills')}</span><b>${r.n}</b></div></div>
+  ${ge.length>1?`<div><h2>${t(mon?'monthly':'daily')}</h2><p class="sm mute r">${fm(mx)} ₭</p><div class="bars" role="img" aria-label="${t('daily')}">${ge.map(([k,v])=>`<div title="${dm(k)}: ${kip(v)}" style="height:${v/mx*100}%"></div>`).join('')}</div><div class="row sp sm mute"><span>${dm(ge[0][0])}</span><span>${dm(ge.at(-1)[0])}</span></div></div>`:''}
+  <div class="two"><div><h2>${t('pl')} (LAK)</h2><table>${L(t('tableFee'),r.fee)}${L(t('goods'),r.goods)}${r.disc?L(t('discL'),-r.disc):''}${L(t('netrev'),r.rev,'t')}${L(t('cogs'),-r.cogs)}${L(t('gp'),r.gp,'t')}${Object.entries(r.inc).map(([k,v])=>L(t(k),v)).join('')}${Object.entries(r.x).map(([k,v])=>L(t(k),-v)).join('')}${r.adj?L(t('adj'),-r.adj):''}${L(t(r.np<0?'nl':'np'),r.np,'t')}</table><p class="sm mute" style="margin-top:8px">${t('plN')}</p></div>
+  <div><h2>${t('cf')} (LAK)</h2><table>${L(t('frombills'),r.billIn)}${Object.entries(r.move).map(([k,v])=>L(t(k),k in OUT?-v:v)).join('')}${L(t('cnet'),r.in-r.out,'t')}${L(t('cash'),r.cashIn-r.cashOut)}${L(t('bank'),r.bankIn-r.bankOut)}</table></div></div>
+  <div class="two">${tb.length?`<div><h2>${t('bytable')}</h2>${tb.map(([n,o])=>hb(n,o.v,tm,o.m?dur(o.m):'')).join('')}</div>`:''}${tp.length?`<div><h2>${t('top')}</h2>${tp.map(([n,o])=>hb(n,o.v,pm,t('qty')+' '+fm(o.q))).join('')}</div>`:''}</div>
+  <div><h2>${t('debt')}: ${kip(db.reduce((s,k)=>s+dueOf(k),0))}</h2>${db.length?billTbl(db):`<p class="mute">${t('nodebt')}</p>`}</div>`;
+  const key=a===b?a+lang:'';if($('#cl').dataset.k!==key){$('#cl').dataset.k=key;const c=S.days[a]?.close||{};$('#cl').innerHTML=key?`<form data-f="closing" style="display:grid;gap:12px;background:var(--soft);padding:18px;border-radius:12px"><h2>${t('closeday')} ${dm(a)}</h2><div class="g2">${money('c-float',t('float'),c.float??'')}${money('c-count',t('counted'),c.count??'')}</div><p id="cx"></p><div><button class="y">${t('save')}</button></div></form>`:''}
+  if(key)V.rep.cx(r)},
+ cx(r){r=r||calc(...span());const e=num($('#c-float').value)+r.cashIn-r.cashOut,c=$('#c-count').value,d=num(c)-e;$('#cx').innerHTML=`${t('expect')}: <b>${neg(e)} ₭</b>${c?`, ${t('diff')}: <b class="${d?'red':'ok'}">${neg(d)} ₭</b>`:''}`}},
+set:{shell(){const c=cfg();return`<section class="w" style="display:grid;gap:36px"><div><div class="row sp"><h1>${t('tabset')}</h1><button class="y" data-a="tab" data-x="">${t('addtab')}</button></div><div id="tl"></div></div>
+ <form data-f="shop" style="display:grid;gap:14px"><h2>${t('shopset')}</h2><div class="g2">${inp('s-name',t('shopname'),c.name,'required')}${inp('s-phone',t('phone'),c.phone)}${inp('s-addr',t('addr'),c.addr)}${inp('s-foot',t('foot'),c.foot,`placeholder="${t('thanks')}"`)}</div><div class="g2"><label for="s-paper">${t('paper')}<select id="s-paper"><option value="80" ${c.paper==80?'selected':''}>80 mm</option><option value="58" ${c.paper==58?'selected':''}>58 mm</option></select></label>${inp('s-step',t('step'),c.step,'type="number" min="1" max="60"')}${inp('s-min',t('min'),c.min,'type="number" min="0" max="240"')}${money('s-rnd',t('rnd'),c.rnd)}${inp('s-cut',t('cut'),c.cut,'type="number" min="0" max="12"')}</div><p class="sm mute">${t('cutN')}</p><div class="row"><label for="s-qr" style="flex:1 1 240px">${t('qr')}<input type="file" id="s-qr" accept="image/*"></label><span id="qrp"></span></div><div><button class="y">${t('save')}</button></div></form>
+ <div style="display:grid;gap:10px"><h2>${t('backup')}</h2>${inC?'':`<p>${t('bkLocal')}</p>`}<div class="row"><button data-a="backup">${t('bksave')}</button><label for="bkf">${t('bkload')}<input type="file" id="bkf" accept=".json"></label></div><div class="row" style="align-items:end"><button data-a="bkcopy">${t('bkcopy')}</button><form data-f="paste" class="row" style="flex:1 1 280px;align-items:end"><label for="bkp" style="flex:1">${t('bkpaste')}<input id="bkp" autocomplete="off"></label><button>${t('bkload')}</button></form></div><p class="sm mute">${t('bkN')}</p></div></section>`},
+ fill(){const l=vals(S.tables).sort(byName);$('#tl').innerHTML=tbl([[t('name')],[t('rate'),'r'],[t('frate'),'r']],l.map(x=>[`data-a="tab" data-x="${esc(x.id)}" tabindex="0"`,`<b>${esc(x.name)}</b>`,fm(x.rate),x.frate?fm(x.frate):'–']),'');const c=cfg();$('#qrp').innerHTML=c.qr?.startsWith('data:image/')?`<img src="${esc(c.qr)}" alt="QR" width="88"> <button type="button" class="d" data-a="qrdel">${t('qrdel')}</button>`:''}},
+setup:{shell:()=>`<section class="band"><div class="w two" style="align-items:center"><div style="display:grid;gap:12px"><h1>${t('setupT')}</h1><p>${t('setupS')}</p><div><button data-a="demo">${t('trydemo')}</button></div><div class="tb on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i>${balls(1,'setup')}</div></div><form data-f="setup" style="background:var(--bg);color:var(--ink);padding:20px;border-radius:14px;display:grid;gap:14px">${inp('u-name',t('shopname'),'','required')}${inp('u-phone',t('phone'))}<div class="g2">${inp('u-n',t('ntab'),'','type="number" min="1" max="40" required')}${money('u-rate',t('rate')+' (₭)','','required')}${money('u-frate',t('frate')+' (₭)')}</div><button class="y">${t('begin')}</button></form></div></section>`,fill(){}}
+};
+/* ---------- ໜ້າຕ່າງຍ່ອຍ ---------- */
+const D={
+open:x=>{const b=S.tables[x];return`<form data-f="open" data-x="${esc(x)}"><h2>${t('open')}: ${esc(b.name)}</h2><div>${t('how')}${seg('o-mode',[['hour',t('hour')+' '+kip(b.rate)],...(b.frate?[['frame',t('frame')+' '+kip(b.frate)]]:[])],'hour')}</div><div class="g2">${inp('o-cust',t('cust'))}${inp('o-ago',t('ago'),'','type="number" min="0" max="720" placeholder="0"')}</div>${foot(t('open'))}</form>`},
+sess:x=>{const s=S.sessions[x],none=x==='counter',pr=vals(S.products).sort(byName),fr=vals(S.tables).filter(b=>!S.sessions[b.id]).sort(byName);return`<div class="row sp"><h2>${none?t('counter'):esc(S.tables[x]?.name||s?.table)}</h2><button data-a="x">${t('close')}</button></div><div id="sx"></div><div style="display:grid;gap:10px"><h3>${t('addgoods')}</h3>${pr.length?'':`<p class="mute">${t('nogoods')}</p>`}${pr.length>12?`<input id="mq" placeholder="${t('findm')}" aria-label="${t('findm')}">`:''}<div id="mc"></div><div class="pg" id="sp"></div><div class="row"><button data-a="prodS" data-x="${esc(x)}">+ ${t('addprod')}</button><button data-a="bulk" data-x="${esc(x)}">+ ${t('bulk')}</button></div></div>${none?'':`<div class="row"><button data-a="pause" data-x="${esc(x)}" id="pz"></button>${fr.length?`<select id="mv" data-x="${esc(x)}" aria-label="${t('move')}" style="width:auto"><option value="">${t('move')}</option>${fr.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')}</select>`:''}<button class="d" data-a="drop" data-x="${esc(x)}">${t('voidS')}</button></div>`}<div class="row" style="justify-content:end"><button data-a="pre" data-x="${esc(x)}">${t('pre')}</button><button class="y" data-a="pay" data-x="${esc(x)}">${t('check')}</button></div>`},
+oedit:([x,id])=>{const i=S.sessions[x].items[id],p=S.products[id];return`<form data-f="oedit"><h2>${t('editO')}: ${esc(i.name)}</h2><p>${t('lockd')} ${hm(i.at)}: <b>× ${i.ok}</b></p><div class="g2">${inp('o-new',t('newQ'),i.ok-1,`type="number" min="0" max="${i.ok-1}" required`)}${whoF()}</div>${inp('o-why',t('reason'),'','required')}${p&&trk(p)?`<label for="o-waste" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="o-waste" style="width:22px;min-height:22px;flex:none"><span>${t('waste')}</span></label>`:''}<p class="sm mute">${t('editN')}</p>${foot(t('save'),0,x)}</form>`},
+log:()=>{const l=allL().sort((a,b)=>b.t-a.t);return`<div class="row sp"><h2>${t('logT')}</h2><button data-a="x">${t('close')}</button></div>${l.some(i=>!i.seen)?`<div><button class="y" data-a="seen">${t('seen')}</button></div>`:''}${l.length?logH(l.slice(0,200)):`<p class="mute">${t('nolog')}</p>`}`},
+drop:x=>`<form data-f="drop" data-x="${esc(x)}"><h2>${t('voidS')}?</h2><p>${t('voidQ')}</p><div class="g2">${whoF()}${inp('d-why',t('reason'),'','required')}</div><p class="sm mute">${t('editN')}</p>${foot(t('voidS'))}</form>`,
+pay:({x,now})=>{const s=S.sessions[x];return`<form data-f="pay"><div class="row sp"><h2>${t('check')}: ${x==='counter'?t('counter'):esc(s.table)}</h2></div><div id="py"></div><div class="g2">${inp('p-disc',t('disc'),'','autocomplete="off"')}${inp('p-cust',t('cust'),s.cust)}</div><div>${t('paidby')}${seg('p-m',[['cash',t('cash')],['bank',t('bank')],['credit',t('credit')]],'cash')}</div><div id="pc"><div>${money('p-recv',t('recv'))}</div><div class="row" id="pqk" style="margin-top:8px"></div><p class="big" id="pch"></p></div><div class="row" style="justify-content:end"><button type="button" data-a="sess" data-x="${esc(x)}">${t('back')}</button><button class="y">${t('confirm')}</button></div></form>`},
+bill:x=>{const b=findB(x),d=dueOf(b);return`<div class="row sp"><h2>${t('billno')} ${esc(b.no)}</h2><button data-a="x">${t('close')}</button></div><p>${stat(b)} ${b.void?esc(b.void):''}</p>${logsOf(b).length?`<details open><summary class="red"><b>${t('edited')}: ${logsOf(b).length}</b></summary>${logH(logsOf(b).sort((a,b)=>a.t-b.t))}</details>`:''}${rcBox()}${d>0?`<form data-f="collect" data-x="${esc(x)}"><h3>${t('collect')}</h3><div class="g2">${money('k-amt',t('amount'),d)}<div>${seg('k-m',[['cash',t('cash')],['bank',t('bank')]],'cash')}</div></div><div><button class="y">${t('collect')}</button></div></form>`:''}${b.void?'':`<details><summary class="red">${t('voidB')}</summary><form data-f="void" data-x="${esc(x)}" style="margin-top:10px"><p class="sm">${t('voidN')}</p><div class="g2" style="margin-block:10px">${whoF()}${inp('v-why',t('reason'),'','required')}</div><div><button class="d">${t('voidB')}</button></div></form></details>`}`},
+pre:x=>`<div class="row sp"><h2>${t('pre')}</h2><button data-a="sess" data-x="${esc(x)}">${t('back')}</button></div>${rcBox()}`,
+entry:a=>{const[dir,pid,ref]=a,o=ref?S.days[ref.split('/')[0]].e[ref.split('/')[1]]:{},C=dir==='in'?IN:OUT,cur=pid?'buy':o.cat,lock=ref&&(o.cat==='buy'||o.cat==='adj');
+ if(lock)return`<h2>${t(o.cat)}</h2><p>${dm(o.day)}, ${esc(o.note)}</p><p class="big">${o.cat==='adj'?neg(-o.amt):kip(o.amt)}</p><div class="row sp"><button data-a="x">${t('close')}</button>${o.cat==='buy'?`<button class="d" data-a="entryDel" data-x="${esc(ref)}">${t('del')}</button>`:''}</div>`;
+ return`<form data-f="entry" data-x="${esc(ref||'')}" data-dir="${dir}"><h2>${t(dir==='in'?'addin':'addout')}</h2><label for="e-cat">${t('cat')}<select id="e-cat">${Object.keys(C).filter(k=>!ref||k!=='buy').map(k=>`<option value="${k}" ${k===cur?'selected':''}>${t(k)}</option>`).join('')}</select></label><div class="g2" id="e-buy" ${cur==='buy'?'':'hidden'} style="${cur==='buy'?'':'display:none'}"><label for="e-pid">${t('prod')}<select id="e-pid">${vals(S.products).filter(trk).sort(byName).map(p=>`<option value="${esc(p.id)}" ${p.id===pid?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>${money('e-qty',t('qty'))}<p class="sm mute">${t('buyhint')}</p></div><div class="g2">${money('e-amt',t('amount')+' (₭)',o.amt??'','required')}<label for="e-day">${t('date')}<input type="date" id="e-day" value="${o.day||tday()}" ${ref?'disabled':''} required></label></div><div>${t('paidby')}${seg('e-m',[['cash',t('cash')],['bank',t('bank')]],o.m||'cash')}</div>${inp('e-note',t('note'),o.note)}<div class="row sp">${ref?`<button type="button" class="d" data-a="entryDel" data-x="${esc(ref)}">${t('del')}</button>`:'<span></span>'}<div class="row"><button type="button" data-a="x">${t('cancel')}</button><button class="y">${t('save')}</button></div></div></form>`},
+prod:a=>{const[x,bk='']=[].concat(a),p=S.products[x]||{cat:CATS.includes(mcat)||mcat?mcat:'food',track:true,low:5},cu=[...new Set(vals(S.products).map(pcat))].filter(c=>!CATS.includes(c)),k=trk(p);return`<form data-f="prod" data-x="${esc(x)}" data-bk="${esc(bk)}"><h2>${x?esc(p.name):t('addprod')}</h2><div class="g2">${inp('g-name',t('name'),p.name,'required autocomplete="off"')}${money('g-price',t('price')+' (₭)',p.price??'','required')}<label for="g-cat">${t('cat')}<select id="g-cat">${[...CATS,...cu].map(c=>`<option value="${esc(c)}" ${c===pcat(p)?'selected':''}>${esc(catN(c))}</option>`).join('')}<option value="+">${t('newcat')}</option></select></label><div id="g-nc" style="display:none">${inp('g-newcat',t('newcatN'))}</div></div><label for="g-track" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="g-track" style="width:22px;min-height:22px;flex:none" ${k?'checked':''}><span>${t('track')}</span></label><p class="sm mute" id="g-made" style="${k?'display:none':''}">${t('trackN')}</p><div id="g-stk" style="display:${k?'grid':'none'};gap:10px"><div class="g2">${money('g-cost',t('cost')+' (₭)',p.cost??'')}${money('g-stock',t('instock'),p.stock===undefined?'':avail(p))}${money('g-low',t('low'),p.low??'')}</div><p class="sm mute">${t(x?'stockN':'blankN')}</p></div>${foot(t('save'),x&&['prodDel',x],bk)}</form>`},
+restock:([x,bk=''])=>{const p=S.products[x];return`<form data-f="restock" data-x="${esc(x)}" data-bk="${esc(bk)}"><h2>${t('buyB')}: ${esc(p.name)}</h2><p>${t('instock')}: <b class="${lvl(p)?'red':''}">${trk(p)?fm(avail(p)):0}</b>, <span id="r-new"></span></p>${money('r-qty',t('addq'),'','required')}<div class="row">${[1,6,12,24].map(n=>`<button type="button" data-a="rq" data-x="${n}">+${n}</button>`).join('')}</div><div class="g2">${money('r-amt',t('paidT'))}<div>${t('paidby')}${seg('r-m',[['cash',t('cash')],['bank',t('bank')]],'cash')}</div></div><p class="sm mute">${t('paidN')}</p>${money('r-low',t('low'),trk(p)?p.low:5)}${foot(t('buyB'),0,bk)}</form>`},
+costs:()=>`<form data-f="costs"><h2>${t('setcost')}</h2><p class="sm mute">${t('costN')}</p>${noCost().map((p,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center"><span><b>${esc(p.name)}</b><br><span class="sm mute">${t('price')} ${fm(p.price)}</span></span><input id="uc-${i}" data-id="${esc(p.id)}" inputmode="numeric" data-money autocomplete="off" placeholder="${t('cost')}" aria-label="${t('cost')} ${esc(p.name)}"></div>`).join('')}${foot(t('save'))}</form>`,
+prodDel:x=>{const p=S.products[x],w=trk(p)?p.stock*p.cost:0;return`<form data-f="prodDel" data-x="${esc(x)}"><h2>${t('del')}: ${esc(p.name)}?</h2><p>${t('delQ')}</p>${trk(p)&&p.stock>0?`<p>${t('instock')}: <b>${fm(p.stock)}</b></p>`:''}${w>0?`<label for="l-loss" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="l-loss" style="width:22px;min-height:22px;flex:none"><span>${t('loss')} ${kip(w)}</span></label>`:''}<div class="row" style="justify-content:end"><button type="button" data-a="x">${t('cancel')}</button><button class="d">${t('del')}</button></div></form>`},
+bulk:bk=>`<form data-f="bulk" data-bk="${esc(bk)}"><h2>${t('bulk')}</h2><p class="sm mute">${t('bulkN')}</p>${['food','drink','beer','snack','other'].map(c=>`<div style="display:grid;gap:8px"><h3>${t(c)}</h3>${[...SUG.map((o,i)=>({...o,i})).filter(o=>o.c===c&&!vals(S.products).some(p=>o.n.includes(p.name))),...[0,1].map(j=>({i:c+j,k:c==='beer'||c==='snack',n:['','','']}))].map(o=>`<div class="bk" data-c="${c}" style="display:grid;grid-template-columns:minmax(0,1fr) 96px 76px;gap:6px"><input id="bn-${o.i}" value="${esc(o.n[lang])}" placeholder="${t('name')}" aria-label="${t('name')}"><input id="bp-${o.i}" inputmode="numeric" data-money placeholder="${t('price')}" aria-label="${t('price')} ${esc(o.n[lang])}" autocomplete="off"><input id="bs-${o.i}" inputmode="numeric" data-money placeholder="${t('stk')}" aria-label="${t('stk')} ${esc(o.n[lang])}" autocomplete="off"></div>`).join('')}</div>`).join('')}${foot(t('save'),0,bk)}</form>`,
+tab:x=>{const b=S.tables[x]||{};return`<form data-f="tab" data-x="${esc(x)}"><h2>${x?esc(b.name):t('addtab')}</h2>${inp('b-name',t('name'),b.name,'required')}<div class="g2">${money('b-rate',t('rate')+' (₭)',b.rate??'','required')}${money('b-frate',t('frate')+' (₭)',b.frate||'')}</div>${foot(t('save'),x&&['tabDel',x])}</form>`}
+};
+const foot=(l,d,bk)=>`<div class="row sp">${d?`<button type="button" class="d" data-a="${d[0]}" data-x="${esc(d[1])}">${t('del')}</button>`:'<span></span>'}<div class="row"><button type="button" data-a="${bk?'sess':'x'}" data-x="${esc(bk||'')}">${t('cancel')}</button><button class="y">${l}</button></div></div>`;
+const whoF=()=>inp('w-who',t('who'),ls('snk-who')||'','required'),who=()=>{const n=v('w-who');ls('snk-who',n);return n};
+const logH=l=>`<div>${l.map(i=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><div class="row sp"><b>${i.seen?'':`<span class="red">${t('isnew')}: </span>`}${t(i.k)}, ${i.table?esc(i.table):t('counter')}</b><span class="sm mute">${dm(iso(new Date(i.t)))} ${hm(i.t)}</span></div><div>${esc(i.what||'')}${i.amt?` <b class="red">(-${kip(i.amt)})</b>`:''}</div><div class="sm mute">${t('who')}: ${esc(i.who||'–')}${i.why?`, ${t('reason')}: ${esc(i.why)}`:''}</div></div>`).join('')}</div>`;
+const rcBox=()=>`<img id="rc" alt="${t('inv')}"><div class="row" style="justify-content:center"><button class="y" data-a="print">${t(inC?'png':'print')}</button>${inC?'':`<button data-a="png">${t('png')}</button>`}</div>${inC?`<p class="sm mute" style="text-align:center">${t('pngNote')}</p>`:''}`;
+let dlg=null,rc=null;
+const sessOf=x=>S.sessions[x]||(x==='counter'?{id:'counter',mode:'none',table:'',start:Date.now(),items:{},cust:''}:null);
+const sumS=(x,now)=>{const s=sessOf(x);return s?fee(s,now)+goods(s):0};
+const live=()=>({n:dlg&&dlg.n,x:dlg&&dlg.x});
+function show(n,x){dlg={n,x};const d=$('#dlg');d.innerHTML='<div>'+D[n](x)+'</div>';if(!d.open)d.showModal();d.scrollTop=0;fillD();
+ if(n==='bill')draw(billR(findB(x)));if(n==='pre'){const s=sessOf(x),now=Date.now(),f=fee(s,now);draw(billR({...s,pre:1,no:'',day:tday(),end:now,fee:f,mins:s.mode==='hour'?mins(s,now):0,disc:0,total:f+goods(s),pays:[]}))}}
+const hide=()=>{dlg=null;$('#dlg').close();$('#dlg').innerHTML=''};
+$('#dlg').addEventListener('close',()=>{const d=dlg;dlg=null;if(d?.n==='sess')lock(d.x).then(k=>k&&toast(t('orderOK')),()=>toast(t('err')))});
+function fillD(){if(!dlg)return;const{n,x}=dlg;
+ if(n==='sess'){const s=sessOf(x);if(!s)return hide();const it=Object.entries(s.items||{}).filter(([,i])=>i.qty>0);
+  $('#sx').innerHTML=(s.mode==='none'?'':`<div class="row sp"><div><span class="mute">${s.pausedAt?t('paused'):t('start')+' '+hm(s.start)}${s.cust?', '+esc(s.cust):''}</span><div class="big" data-k="clk" data-i="${esc(x)}"></div></div>${s.mode==='frame'?`<div><span class="mute">${t('frames')}</span><div class="row"><button class="s" data-a="fr" data-x="-1" aria-label="-1">−</button><b class="big">${s.frames}</b><button class="s" data-a="fr" data-x="1" aria-label="+1">+</button></div></div>`:''}<div class="r"><span class="mute">${t('tableFee')}</span><div class="big" data-k="fee" data-i="${esc(x)}"></div></div></div>`)+`<table>${it.filter(([,i])=>i.ok).map(([id,i])=>`<tr><td><b>${esc(i.name)}</b><br><span class="sm mute">${fm(i.price)}, <span class="ok">${t('lockd')} ${hm(i.at)}</span></span></td><td><div class="row"><b>× ${i.ok}</b><button data-a="oedit" data-x="${esc(id)}">${t('edit')}</button></div></td><td class="r">${fm(i.price*i.ok)}</td></tr>`).join('')}${it.filter(([,i])=>i.qty>(i.ok||0)).map(([id,i])=>`<tr style="background:var(--soft)"><td><b>${esc(i.name)}</b><br><span class="sm mute">${fm(i.price)}, <span class="red">${t('unsaved')}</span></span></td><td><div class="row" style="flex-wrap:nowrap"><button class="s" data-a="qty" data-x="${esc(id)}:-1" aria-label="-1">−</button><b>${i.qty-(i.ok||0)}</b><button class="s" data-a="qty" data-x="${esc(id)}:1" aria-label="+1">+</button></div></td><td class="r">${fm(i.price*(i.qty-(i.ok||0)))}</td></tr>`).join('')}${pend(s).length?`<tr><td colspan="3" class="r"><button class="y" data-a="saveO">${t('saveO')} (${pend(s).reduce((a,[,i])=>a+i.qty-(i.ok||0),0)})</button></td></tr>`:''}<tr class="t"><td colspan="2">${t('total')}</td><td class="r" data-k="tot" data-i="${esc(x)}"></td></tr></table>`;
+  const pl=vals(S.products).sort(byName),cs=catsIn(pl);if(!cs.includes(mcat))mcat='';const mk=cs.join()+mcat+lang;if($('#mc').dataset.k!==mk){$('#mc').dataset.k=mk;$('#mc').innerHTML=cs.length>1?`<div class="seg">${['',...cs].map((c,i)=>`<label><input type="radio" name="mcat" id="mcat-${i}" value="${esc(c)}" ${c===mcat?'checked':''}><span>${c?esc(catN(c)):t('all')}</span></label>`).join('')}</div>`:''}mq=($('#mq')?.value||'').trim().toLowerCase();
+  $('#sp').innerHTML=pl.filter(p=>mq?p.name.toLowerCase().includes(mq):!mcat||pcat(p)===mcat).sort((a,b)=>cs.indexOf(pcat(a))-cs.indexOf(pcat(b))).map(p=>`<button data-a="qty" data-x="${esc(p.id)}:1">${esc(p.name)}<small>${fm(p.price)}${trk(p)?lvl(p)?`<br><b class="red">${lvl(p)==='out'?t('outT'):lvlT(p)}</b>`:`, ${t('left')} ${fm(avail(p))}`:''}</small></button>`).join('');
+  if($('#pz'))$('#pz').textContent=t(s.pausedAt?'resume':'pause');tick()}
+ if(n==='pay')payCalc();if(n==='restock')S.products[x[0]]?rsCalc():hide()}
+const rsCalc=()=>{const p=S.products[dlg.x[0]];$('#r-new').innerHTML=`${t('newq')} <b>${fm((trk(p)?avail(p):0)+num($('#r-qty').value))}</b>${num($('#r-amt').value)&&num($('#r-qty').value)?`, ${t('unitc')} <b>${kip(num($('#r-amt').value)/num($('#r-qty').value))}</b>`:''}`};
+function payCalc(){const s=sessOf(dlg.x.x);if(!s)return hide();const f=fee(s,dlg.x.now),g=goods(s),d=discOf($('#p-disc').value,f+g),tot=f+g-d,m=$('[name=p-m]:checked').value,rv=num($('#p-recv').value);
+ $('#py').innerHTML=`<table>${s.mode==='none'?'':`<tr><td>${t('tableFee')} <span class="mute">${s.mode==='hour'?dur(mins(s,dlg.x.now)):s.frames+' × '+fm(s.frate)}</span></td><td class="r">${fm(f)}</td></tr>`}<tr><td>${t('goods')}</td><td class="r">${fm(g)}</td></tr>${d?`<tr><td>${t('discL')}</td><td class="r">(${fm(d)})</td></tr>`:''}</table><p class="big r">${kip(tot)}</p>`;
+ $('#pc').hidden=m!=='cash';const c=[tot,...[50000,100000,500000].map(u=>Math.ceil(tot/u)*u)].filter((v,i,a)=>v>0&&a.indexOf(v)===i);$('#pqk').innerHTML=c.map(v=>`<button type="button" data-a="qk" data-x="${v}">${fm(v)}</button>`).join('');
+ $('#pch').textContent=rv?(rv<tot?t('short')+' '+kip(tot-rv):t('change')+' '+kip(rv-tot)):'';return{s,f,d,tot,m,rv}}
+function tick(){const now=Date.now();document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,i=e.dataset.i,s=i&&sessOf(i);if(k==='sum')e.textContent=kip(Object.keys(S.sessions).reduce((a,x)=>a+sumS(x,now),0));else if(s)e.textContent=k==='clk'?clock(ms(s,now)):k==='fee'?kip(fee(s,now)):kip(sumS(i,now))})}
+setInterval(()=>{if(ready)tick()},1000);
+/* ---------- ໃບບິນ: ແຕ້ມເທື່ອດຽວ ໃຊ້ທັງເບິ່ງ, ພິມ ແລະ ບັນທຶກຮູບ ---------- */
+function billR(b){const c=cfg(),L=[];L.push(['c',c.name,34,800]);if(c.addr)L.push(['c',c.addr,21]);if(c.phone)L.push(['c',t('phone')+': '+c.phone,21]);L.push(['-']);
+ L.push(['c',b.pre?t('preT'):b.void?t('voided'):t(dueOf(b)>0?'invC':'inv'),27,800]);if(b.no)L.push(['lr',t('billno'),b.no]);L.push(['lr',t('date'),dm(b.day)+' '+hm(b.end)]);if(b.mode!=='none')L.push(['lr',t('table'),b.table]);if(b.cust)L.push(['lr',t('cust'),b.cust]);L.push(['-']);
+ if(b.mode==='hour'){L.push(['lr',t('tableFee'),fm(b.fee),600]);L.push(['l',hm(b.start)+' – '+hm(b.end)+', '+dur(b.mins)+' × '+fm(b.rate)+'/'+t('hrs')])}
+ if(b.mode==='frame'){L.push(['lr',t('tableFee'),fm(b.fee),600]);L.push(['l',b.frames+' '+t('frame')+' × '+fm(b.frate)])}
+ for(const i of vals(b.items))if(i.qty>0){L.push(['lr',i.name,fm(i.price*i.qty),600]);L.push(['l',i.qty+' × '+fm(i.price)])}
+ L.push(['-']);if(b.disc)L.push(['lr',t('discL'),'-'+fm(b.disc)]);L.push(['lr',t('total'),kip(b.total),800,31]);
+ if(!b.pre&&!b.void){for(const p of b.pays||[])L.push(['lr',t(p.m),fm(p.amt)]);if(b.recv>b.total){L.push(['lr',t('recv'),fm(b.recv)]);L.push(['lr',t('change'),fm(b.recv-b.total)])}if(dueOf(b)>0)L.push(['lr',t('owe'),kip(dueOf(b)),800])}
+ if(c.qr?.startsWith('data:image/')&&(b.pre||dueOf(b)>0)){L.push(['qr',c.qr]);L.push(['c',t('scan'),21])}L.push(['-']);L.push(['c',c.foot||t('thanks'),22]);return{L,name:(b.no||t('pre')).replace(/[^\p{L}\p{M}\d-]+/gu,'-'),paper:c.paper}}
+async function draw(r){const W=r.paper==58?384:576,z=W/576*(r.paper==58?1.28:1.05),P=8,F=(s,w=400)=>`${w} ${R(s*z)}px "Noto Sans","Noto Sans Lao","Noto Sans Thai","Phetsarath OT",sans-serif`;
+ try{await Promise.all([400,600,800].map(w=>document.fonts.load(w+' 24px "Noto Sans Lao"','ກຂ')).concat([400,800].map(w=>document.fonts.load(w+' 24px "Noto Sans"','A1')),[400,800].map(w=>document.fonts.load(w+' 24px "Noto Sans Thai"','ก'))))}catch(e){}
+ const im={};for(const l of r.L)if(l[0]==='qr')await new Promise(k=>{const i=new Image;i.onload=i.onerror=()=>{im.q=i;k()};i.src=l[1]});
+ const cv=document.createElement('canvas'),x=cv.getContext('2d');
+ const wrap=(s,w)=>{const o=[];let c='';const sg=window.Intl?.Segmenter?[...new Intl.Segmenter('lo',{granularity:'word'}).segment(String(s))].map(a=>a.segment):String(s).split(/(?= )/);for(const a of sg){if(c&&x.measureText(c+a).width>w){o.push(c);c=a.trimStart()}else c+=a}o.push(c);return o};
+ const run=go=>{let y=14;for(const[k,a,b,w,s]of r.L){x.textBaseline='middle';x.fillStyle='#000';
+  if(k==='-'){if(go){x.setLineDash([6,5]);x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.moveTo(P,y+9);x.lineTo(W-P,y+9);x.stroke()}y+=20;continue}
+  if(k==='qr'){const q=W*.5;if(go&&im.q.width)x.drawImage(im.q,(W-q)/2,y+6,q,q*im.q.height/im.q.width);y+=(im.q.width?q*im.q.height/im.q.width:0)+14;continue}
+  if(k==='lr'){const z1=s||24;x.font=F(z1,w);const h=z1*z*1.65,bw=x.measureText(b).width,ln=wrap(a,W-2*P-bw-14);if(go){x.textAlign='right';x.fillText(b,W-P,y+h/2);x.textAlign='left';ln.forEach((l,i)=>x.fillText(l,P,y+h/2+i*h))}y+=h*ln.length;continue}
+  const z1=k==='c'?b:21;x.font=F(z1,k==='c'?w:400);const h=z1*z*1.6;for(const l of wrap(a,W-2*P)){if(go){x.textAlign=k==='c'?'center':'left';x.fillText(l,k==='c'?W/2:P,y+h/2)}y+=h}}return y+24};
+ cv.width=W;cv.height=Math.ceil(run(0));x.fillStyle='#fff';x.fillRect(0,0,W,cv.height);run(1);rc={cv,name:r.name,paper:r.paper};const i=$('#rc');if(i)i.src=cv.toDataURL('image/png')}
+async function saveF(filename,data){if(inC){const d=await claude.use('downloads');if(!d)return toast(t('err'));try{await d.save({filename,data})}catch(e){if(e.code!=='declined')toast(e.message||e.code)}}else{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}
+const png=()=>new Promise(ok=>rc.cv.toBlob(ok,'image/png')).then(b=>saveF('bill-'+rc.name+'.png',b));
+async function printR(){if(inC)return png();const w=rc.paper,h=Math.ceil(w*rc.cv.height/rc.cv.width)+4;$('#print').innerHTML=`<style>@page{size:${w}mm ${h}mm;margin:0}</style><img alt="">`;const i=$('#print img');i.src=rc.cv.toDataURL();await i.decode();window.print()}
+/* ---------- ຄຳສັ່ງ ---------- */
+const stockBy=async(items,sg)=>{for(const[id,i]of Object.entries(items||{})){const p=S.products[id];if(p&&i.qty&&trk(p))await patch('products/'+id,{stock:p.stock+sg*i.qty})}};
+const addE=(day,e)=>patch('days/'+day,{day,e:{[e.id]:e}});
+const A={
+ nav:x=>go(x),async x(){const d=dlg;hide();if(d?.n==='sess'&&await lock(d.x))toast(t('orderOK'))},async saveO(){if(await lock(dlg.x))toast(t('orderOK'))},oedit:id=>show('oedit',[dlg.x,id]),log:()=>show('log'),async seen(){const n=Date.now(),g={};for(const l of unseen())(g[l.day]??={})[l.id]={seen:n};for(const d in g)await patch('days/'+d,{l:g[d]});show('log')},demo(){if(be&&be!==memBE)realBE=be;demo();be=memBE;ready=true;lastUn=null;view='home';$('#demo').hidden=false;chrome();go('home')},
+ exitDemo(){$('#demo').hidden=true;if(dlg)hide();if(!realBE){be=null;ready=false;S=real;return noStore()}S=real;be=realBE;lastUn=null;start()},
+ open:x=>show('open',x),sess:x=>show('sess',x),drop:x=>show('drop',x),pre:async x=>{await lock(x);show('pre',x)},
+ pay:async x=>{if(sumS(x,Date.now())<=0)return toast(t('empty'));await lock(x);show('pay',{x,now:Date.now()})},bill:x=>show('bill',x),entry:x=>show('entry',[x]),buy:x=>show('entry',['out',x]),
+ entryEdit:x=>{const[d,i]=x.split('/');show('entry',[S.days[d].e[i].dir,'',x])},prod:x=>show('prod',x),costs:()=>show('costs'),prodS:x=>show('prod',['',x]),bulk:x=>show('bulk',x),tab:x=>show('tab',x),
+ async pause(x){const s=S.sessions[x],n=Date.now();await put('sessions/'+x,s.pausedAt?{...s,pausedMs:(s.pausedMs||0)+n-s.pausedAt,pausedAt:0}:{...s,pausedAt:n})},
+ async fr(d){const x=dlg.x,s=S.sessions[x];if(+d<0){if(s.frames<2)return;await addL({k:'lf',sid:sidOf(s),table:s.table,what:s.frames+' → '+(s.frames-1)+' '+t('frame'),amt:s.frate,who:ls('snk-who')||''})}await patch('sessions/'+x,{frames:Math.max(1,s.frames+ +d)})},
+ async qty(a){const[id,d]=a.split(':'),x=dlg.x,s=sessOf(x),p=S.products[id];if(+d>0&&p&&trk(p)&&avail(p)<=0){show('restock',[id,x]);return toast(p.name+': '+t('out'))}const o=s.items?.[id]||{name:p.name,price:p.price,qty:0};const n={...s,items:{...s.items,[id]:{...o,qty:Math.max(o.ok||0,o.qty+ +d)}}};if(!n.items[id].qty)delete n.items[id];if(x==='counter'&&!Object.keys(n.items).length){if(S.sessions.counter)await del('sessions/counter')}else await put('sessions/'+x,n);if(+d>0&&p&&lvl(p))toast(p.name+': '+lvlT(p))},
+ restock:x=>show('restock',[x,'']),rq(v){$('#r-qty').value=fm(num($('#r-qty').value)+ +v);rsCalc()},
+ qk(v){$('#p-recv').value=fm(v);payCalc()},print:()=>printR(),png:()=>png(),
+ async entryDel(x){const[d,i]=x.split('/'),e=S.days[d].e[i];await patch('days/'+d,{e:{[i]:{del:true}}});const p=S.products[e.pid];if(e.cat==='buy'&&p){const k=p.stock-e.qty;await patch('products/'+p.id,{stock:k,cost:k>0&&e.amt?Math.max(0,(p.stock*p.cost-e.amt)/k):p.cost})}hide()},
+ prodDel(x){if(resv(x)>0)return toast(t('delBusy'));show('prodDel',x)},async tabDel(x){if(S.sessions[x])return toast(t('busyT'));await del('tables/'+x);hide()},
+ async qrdel(){await put('config/shop',{...cfg(),qr:''})},
+ async bkcopy(){await navigator.clipboard.writeText(JSON.stringify({app:'snooker-shop',v:1,data:S}));toast(t('copied'))},
+ backup:()=>saveF('snooker-backup-'+iso(new Date())+'.json',JSON.stringify({app:'snooker-shop',v:1,data:S})),
+ csv(){const[a,b]=span(),r=calc(a,b),Q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},o=[[t('pl'),a,b],[t('tableFee'),r.fee],[t('goods'),r.goods],[t('discL'),-r.disc],[t('netrev'),r.rev],[t('cogs'),-R(r.cogs)],[t('gp'),R(r.gp)],...Object.entries(r.inc).map(([k,v])=>[t(k),v]),...Object.entries(r.x).map(([k,v])=>[t(k),-v]),[t('adj'),-R(r.adj)],[t('np'),R(r.np)],[],[t('billno'),t('date'),t('time'),t('table'),t('cust'),t('tableFee'),t('goods'),t('discL'),t('total'),t('owe'),t('status')],...allB().filter(k=>k.day>=a&&k.day<=b).sort((a,b)=>a.end-b.end).map(k=>[k.no,k.day,hm(k.end),k.table,k.cust,k.fee,goods(k),k.disc,k.total,dueOf(k),k.void?t('voided'):'']),[],[t('date'),t('cat'),t('note'),t('paidby'),t('cin'),t('cout')],...allE().filter(e=>e.day>=a&&e.day<=b).map(e=>[e.day,t(e.cat),e.note,e.cat==='adj'?t('noncash'):t(e.m),e.dir==='in'?e.amt:'',e.dir==='out'?R(e.amt):'']),[],[t('logT')],[t('date'),t('time'),t('status'),t('table'),t('note'),t('amount'),t('who'),t('reason')],...allL().filter(l=>l.day>=a&&l.day<=b).sort((a,b)=>a.t-b.t).map(l=>[l.day,hm(l.t),t(l.k),l.table||t('counter'),l.what,l.amt,l.who,l.why])];return saveF(`snooker-${a}-${b}.csv`,'\ufeff'+o.map(l=>l.map(Q).join(',')).join('\r\n'))}
+};
+async function restore(txt){let j;try{j=JSON.parse(txt)}catch(e){}if(j?.app!=='snooker-shop')return toast(t('badfile'));for(const c of COLS)for(const k in j.data[c]||{})await put(c+'/'+k,j.data[c][k]);chrome();go('home');toast(t('saved'))}
+async function backfill(id,c){if(!(c>0))return;for(const d of vals(S.days)){const b={};for(const k of vals(d.b))if(k.items?.[id]&&!k.items[id].cost)b[k.id]={items:{[id]:{cost:c}}};if(Object.keys(b).length)await patch('days/'+d.day,{b})}}
+async function addStock(p,qn,amt,m,note,day,low){const h=trk(p)?p.stock:0,k=Math.max(0,h),c=trk(p)?p.cost:0,nc=!amt?c:!c?amt/qn:(k*c+amt)/(k+qn);
+ await addE(day,{id:uid(),day,t:Date.now(),dir:'out',cat:'buy',amt,m,pid:p.id,qty:qn,note:p.name+' × '+fm(qn)+(note?', '+note:'')});await patch('products/'+p.id,{track:true,stock:h+qn,cost:nc,...(low===undefined?{}:{low})});if(!c)await backfill(p.id,nc)}
+const v=i=>$('#'+i).value.trim(),pick=n=>$(`[name="${n}"]:checked`)?.value;
+const Fm={
+ async setup(){const n=Math.min(40,num(v('u-n'))),rate=num(v('u-rate'));if(!rate||!n)return toast(t('need'));for(let i=1;i<=n;i++)await put('tables/t'+i,{id:'t'+i,name:t('table')+' '+i,rate,frate:num(v('u-frate'))});const c={...cfg(),name:v('u-name'),phone:v('u-phone')};await put('config/shop',c);start()},
+ async open(f){const x=f.dataset.x,b=S.tables[x],m=pick('o-mode');await put('sessions/'+x,{id:x,table:b.name,mode:m,rate:b.rate,frate:b.frate||0,frames:m==='frame'?1:0,start:Date.now()-Math.max(0,num(v('o-ago')))*60000,pausedMs:0,pausedAt:0,items:{},cust:v('o-cust')});show('sess',x)},
+ async drop(f){const x=f.dataset.x,s=S.sessions[x];if(!s)return hide();await addL({k:'ld',sid:sidOf(s),table:s.table,what:[t('start')+' '+hm(s.start),...vals(s.items).map(i=>i.name+' × '+i.qty)].join(', '),amt:sumS(x,Date.now()),who:who(),why:v('d-why')});await del('sessions/'+x);hide()},
+ async oedit(){const[x,id]=dlg.x,s=S.sessions[x],i=s?.items?.[id];if(!i)return hide();const n=Math.floor(num(v('o-new')));if(n<0||n>=i.ok)return toast(t('fewer'));const k=i.ok-n,w=$('#o-waste')?.checked,p=S.products[id];
+  await addL({k:'lq',sid:sidOf(s),table:s.table,what:i.name+': '+i.ok+' → '+n+(w?', '+t('waste'):''),amt:k*i.price,who:who(),why:v('o-why')});
+  const items={...s.items,[id]:{...i,ok:n,qty:i.qty-k}};if(!items[id].qty)delete items[id];if(x==='counter'&&!Object.keys(items).length)await del('sessions/counter');else await put('sessions/'+x,{...s,sid:sidOf(s),items});
+  if(w&&p&&trk(p)){await patch('products/'+id,{stock:p.stock-k});await addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',cat:'adj',amt:k*p.cost,m:'none',note:p.name+' -'+k+', '+v('o-why')})}show('sess',x)},
+ async pay(){const{s,f,d,tot,m,rv}=payCalc(),x=dlg.x.x,now=dlg.x.now,cust=v('p-cust');if(m==='credit'&&!cust)return toast(t('needcust'));if(m==='cash'&&rv&&rv<tot)return toast(t('short'));
+  const day=biz(now),pre=day.slice(8)+day.slice(5,7)+day.slice(2,4)+'-',nx=Math.max(0,...vals(S.days[day]?.b).map(b=>+b.no.split('-')[1]||0))+1,items={};for(const[id,i]of Object.entries(s.items||{}))items[id]={name:i.name,price:i.price,qty:i.qty,cost:trk(S.products[id])?S.products[id]?.cost||0:0};
+  const id=dlg.x.id??=uid(),b={id,sid:sidOf(s),no:pre+String(nx).padStart(3,'0'),day,start:s.start,end:now,table:s.table||'',mode:s.mode,mins:s.mode==='none'?0:s.mode==='hour'?mins(s,now):Math.floor(ms(s,now)/60000),rate:s.rate||0,frate:s.frate||0,frames:s.frames||0,fee:f,items,disc:d,total:tot,recv:m==='cash'?rv:0,cust,pays:m==='credit'||!tot?[]:[{t:now,day,m,amt:tot}]};
+  await patch('days/'+day,{day,b:{[id]:b}});await del('sessions/'+x);await stockBy(items,-1);show('bill',id)},
+ async collect(f){const b=findB(f.dataset.x),a=Math.min(dueOf(b),num(v('k-amt'))),n=Date.now();if(a<=0)return toast(t('need'));await patch('days/'+b.day,{b:{[b.id]:{pays:[...(b.pays||[]),{t:n,day:biz(n),m:pick('k-m'),amt:a}]}}});show('bill',b.id);toast(t('saved'))},
+ async void(f){const b=findB(f.dataset.x);if(b.void)return;await addL({k:'lv',sid:b.sid||'',table:b.table,what:t('billno')+' '+b.no,amt:b.total,who:who(),why:v('v-why')});await patch('days/'+b.day,{b:{[b.id]:{void:v('v-why')}}});await stockBy(b.items,1);show('bill',b.id)},
+ async entry(f){const ref=f.dataset.x,dir=f.dataset.dir,cat=v('e-cat'),amt=num(v('e-amt'));if(amt<=0)return toast(t('need'));const[d0,i0]=ref.split('/'),day=ref?d0:v('e-day'),e={id:i0||uid(),day,t:ref?S.days[d0].e[i0].t:Date.now(),dir,cat,amt,m:pick('e-m'),note:v('e-note')};
+  if(cat==='buy'){const p=S.products[v('e-pid')],qn=num(v('e-qty'));if(!p||qn<=0)return toast(t('need'));await addStock(p,qn,amt,e.m,e.note,day)}else await addE(day,e);hide();toast(t('saved'))},
+ async restock(f){const p=S.products[f.dataset.x],bk=f.dataset.bk,qn=num(v('r-qty'));if(qn<=0)return toast(t('need'));await addStock(p,qn,num(v('r-amt')),pick('r-m'),'',tday(),num(v('r-low')));if(bk)show('sess',bk);else hide();toast(p.name+': '+t('left')+' '+fm(avail(S.products[p.id])))},
+ async paste(){await restore(v('bkp'))},
+ async costs(f){for(const i of [...f.querySelectorAll('input')].map(i=>[i.dataset.id,num(i.value)]))if(i[1]>0){await patch('products/'+i[0],{cost:i[1]});await backfill(...i)}hide();toast(t('saved'))},
+ async prodDel(f){const x=f.dataset.x,p=S.products[x];if(!p)return hide();if(resv(x)>0)return toast(t('delBusy'));const w=$('#l-loss')?.checked;await del('products/'+x);if(w)await addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',cat:'adj',amt:p.stock*p.cost,m:'none',note:p.name+' -'+fm(p.stock)});hide();toast(p.name+': '+t('deleted'))},
+ async prod(f){const x=f.dataset.x,bk=f.dataset.bk,o=S.products[x],id=x||uid(),k=$('#g-track').checked&&(!!o||v('g-stock')!==''),was=o&&trk(o),cat=v('g-cat')==='+'?v('g-newcat'):v('g-cat');if(!cat)return toast(t('need'));
+  const p={id,name:v('g-name'),price:num(v('g-price')),cat,track:k,cost:!k?0:o&&v('g-cost')===fm(o.cost)?o.cost:num(v('g-cost')),stock:k?num(v('g-stock'))+(o?resv(id):0):0,low:k?num(v('g-low')):0};await put('products/'+id,p);if(o&&!o.cost)await backfill(id,p.cost);
+  if(was&&p.stock!==o.stock){const d=p.stock-o.stock;await addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',cat:'adj',amt:-d*(k?p.cost:o.cost),m:'none',note:p.name+' '+(d>0?'+':'')+d})}if(bk){if(mcat&&mcat!==cat)mcat=cat;show('sess',bk)}else hide();toast(t('saved'))},
+ async bulk(f){const bk=f.dataset.bk,l=[...f.querySelectorAll('.bk')].map(r=>({c:r.dataset.c,k:r.children[2].value!=='',q:num(r.children[2].value),n:r.children[0].value.trim(),p:num(r.children[1].value)})).filter(r=>r.n&&r.p>0);if(!l.length)return toast(t('need'));
+  for(const r of l){const id=uid();await put('products/'+id,{id,name:r.n,price:r.p,cat:r.c,track:r.k,cost:0,stock:r.q,low:r.k?5:0})}if(bk)show('sess',bk);else hide();toast(t('saved')+': '+l.length)},
+ async tab(f){const x=f.dataset.x||uid();await put('tables/'+x,{id:x,name:v('b-name'),rate:num(v('b-rate')),frate:num(v('b-frate'))});hide()},
+ async shop(){const c=cfg(),f=$('#s-qr').files[0];let qr=c.qr;if(f)qr=await new Promise(ok=>{const i=new Image;i.onload=()=>{const k=Math.min(1,420/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*k;cv.height=i.height*k;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);ok(cv.toDataURL('image/png'))};i.onerror=()=>ok(c.qr);i.src=URL.createObjectURL(f)});
+  await put('config/shop',{name:v('s-name'),phone:v('s-phone'),addr:v('s-addr'),foot:v('s-foot'),paper:+v('s-paper'),step:Math.max(1,num(v('s-step'))),min:num(v('s-min')),rnd:num(v('s-rnd'))||1,cut:num(v('s-cut')),qr});$('#s-qr').value='';chrome();toast(t('saved'))},
+ async closing(){const[a]=span();await patch('days/'+a,{day:a,close:{float:num(v('c-float')),count:num(v('c-count')),t:Date.now()}});toast(t('saved'))}
+};
+let busy=false;
+const act=async f=>{if(busy)return;busy=true;try{await f()}catch(e){console.error(e);toast(t(e.code==='quota_exceeded'||e.name==='QuotaExceededError'?'full':'err'))}finally{busy=false}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(b.tagName==='BUTTON')e.preventDefault();act(()=>A[b.dataset.a](b.dataset.x))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click()});
+document.addEventListener('submit',e=>{e.preventDefault();act(()=>Fm[e.target.dataset.f](e.target))});
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset.money!==undefined){const s=i.value.replace(/[^\d]/g,'');i.value=s?(+s).toLocaleString('en-US'):''}
+ if(i.id==='bq'){flt.q=i.value;V.bills.fill()}if(/^p-(disc|recv)$/.test(i.id)||i.name==='p-m')payCalc();if(/^c-/.test(i.id))V.rep.cx();
+ if(i.id==='r-qty'||i.id==='r-amt')rsCalc();if(i.id==='mq')fillD();if(i.name==='mcat'){mcat=i.value;if($('#mq'))$('#mq').value='';fillD()}if(i.id==='g-cat')$('#g-nc').style.display=i.value==='+'?'':'none';if(i.id==='g-track'){$('#g-stk').style.display=i.checked?'grid':'none';$('#g-made').style.display=i.checked?'none':''}
+ if(i.id==='e-cat'){const y=i.value==='buy';$('#e-buy').hidden=!y;$('#e-buy').style.display=y?'':'none'}});
+document.addEventListener('change',e=>{const i=e.target;
+ if(i.id==='lang'){lang=+i.value;ls('snk-lang',lang);chrome();if(ready)go(view);if(dlg)show(dlg.n,dlg.x)}
+ if(i.name==='rng'){rng={p:i.value};go(view)}if((i.id==='ra'||i.id==='rb')&&$('#ra').value&&$('#rb').value){const a=$('#ra').value,b=$('#rb').value;rng={p:'c',a:a<b?a:b,b:a<b?b:a};document.querySelectorAll('[name=rng]').forEach(r=>r.checked=false);V[view].fill()}
+ if(i.name==='bs'){flt.s=i.value;V.bills.fill()}
+ if(i.id==='mv'&&i.value)act(async()=>{const x=i.dataset.x,n=S.tables[i.value],s=S.sessions[x];await put('sessions/'+n.id,{...s,sid:sidOf(s),id:n.id,table:n.name});await del('sessions/'+x);show('sess',n.id)});
+ if(i.id==='bkf'&&i.files[0])act(async()=>{await restore(await i.files[0].text())})});
+/* ---------- ເລີ່ມ ---------- */
+function chrome(){document.documentElement.lang=['lo','th','en'][lang];$('#lang').value=lang;$('#shop').textContent=cfg().name||T.home&&['ຮ້ານສະນຸກເກີ','ร้านสนุกเกอร์','Snooker hall'][lang];$('#nav').innerHTML=ready&&view!=='setup'?['home','bills','book','stock','rep','set'].map(k=>`<button data-a="nav" data-x="${k}" ${k===view?'aria-current="page"':''}>${t(k)}${k==='stock'?'<span id="nb"></span>':''}</button>`).join(''):'';$('#prev').hidden=inC||window===window.top;$('#prev .w').textContent=t('prevT');$('#demot').textContent=t('demoT');$('#demob').textContent=t('demoB')}
+function go(x){const same=view===x;view=x;chrome();$('#main').innerHTML=V[x].shell();V[x].fill();badge();if(!same)scrollTo(0,0)}
+function fill(){if(!ready)return;if(view==='setup'&&S.config.shop&&!busy)return start();V[view].fill();badge();fillD()}
+let lastUn=null;function badge(){const u=unseen().length,be2=$('#bell');be2.hidden=view==='setup';be2.innerHTML=t('bell')+(u?`<span>${u}</span>`:'');if(lastUn!==null&&u>lastUn)setTimeout(()=>toast(t('newlog')+': '+u),50);lastUn=u;const n=vals(S.products).filter(lvl).length,b=$('#nb');if(b){b.textContent=n||'';b.title=t('alertT')}}
+function start(){ready=true;go(S.config.shop?(view==='setup'?'home':view):'setup');if(hotD?.dlg?.n){const h=hotD;hotD=null;try{show(h.dlg.n,h.dlg.x);for(const[i,c]of h.f||[]){const e=document.getElementById(i);if(e&&e.type!=='file')typeof c==='boolean'?e.checked=c:e.value=c}if(dlg?.n==='pay')payCalc();for(const i of['g-cat','g-track','e-cat'])$('#'+i)?.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){hide()}}}
+let hotD=null;
+function demo(){let h=20270;const rn=(a,b)=>{h=(h*1103515245+12345)&0x7fffffff;return a+(h>>8)%(b-a+1)};S=blank();S.config.shop={name:['ສະນຸກເກີ ຕົວຢ່າງ','สนุกเกอร์ ตัวอย่าง','Sample Snooker'][lang],phone:'020 555 0100',addr:'',foot:'',paper:80,step:1,min:0,rnd:1000,cut:5,qr:''};
+ for(let i=1;i<=6;i++)S.tables['t'+i]={id:'t'+i,name:i===6?'VIP':t('table')+' '+i,rate:i===6?60000:40000,frate:i===6?0:15000};
+ [['ນ້ຳດື່ມ|น้ำดื่ม|Water',5000,3000,64,24],['ນ້ຳອັດລົມ|น้ำอัดลม|Soft drink',10000,7000,38,12],['ເບຍ|เบียร์|Beer',20000,14500,52,24],['ກາເຟເຢັນ|กาแฟเย็น|Iced coffee',15000,6000,30,10],['ເຂົ້າໜົມ|ขนม|Snacks',10000,6500,9,10],['ຊອກ|ชอล์ก|Chalk',10000,5000,21,5]].forEach((p,i)=>S.products['p'+i]={id:'p'+i,name:p[0].split('|')[lang],price:p[1],cost:p[2],stock:p[3],low:p[4],cat:['drink','drink','beer','drink','snack','gear'][i]});[0,1,4,6].forEach((j,i)=>S.products['f'+i]={id:'f'+i,name:SUG[j].n[lang],price:[35000,25000,45000,25000][i],cat:'food',track:i!==0,cost:0,stock:[0,2,4,0][i],low:3});
+ const now=Date.now(),td=tday();for(let k=34;k>=0;k--){const day=addD(td,-k),base=dOf(day).getTime(),D={day,b:{},e:{}},wk=[0,5,6].includes(dOf(day).getDay()),n=k?rn(9,13)+(wk?5:0):5;
+  for(let j=1;j<=n;j++){const x=S.tables['t'+rn(1,6)],m=rn(35,170);let st=base+(11*60+j*38+rn(0,20))*60000;if(!k)st=now-(n-j+1)*26*60000-m*60000;const end=st+m*60000,fe=R(m/60*x.rate/1000)*1000,items={};for(let c=rn(0,3);c>0;c--){const fd=rn(0,9)<3,p=S.products[fd?'f'+rn(0,3):'p'+rn(0,5)];items[p.id]={name:p.name,price:p.price,cost:p.cost,qty:rn(1,4)}}
+   const id='d'+k+'-'+j,b={id,no:day.slice(8)+day.slice(5,7)+day.slice(2,4)+'-'+String(j).padStart(3,'0'),day,start:st,end,table:x.name,mode:'hour',mins:m,rate:x.rate,frate:0,frames:0,fee:fe,items,disc:0,cust:'',recv:0};b.total=fe+goods(b);b.pays=[{t:end,day,m:rn(0,9)<5?'cash':'bank',amt:b.total}];if((k===3&&j===4)||(k===8&&j===2)){b.pays=[];b.cust=['ລູກຄ້າ ກ','ລູກຄ້າ ຂ'][k===3?0:1]}D.b[id]=b}
+  const e=(c,a,o='',dir='out')=>{const id=c+k;D.e[id]={id,day,t:base+36e6,dir,cat:c,amt:a,m:a>1e6?'bank':'cash',note:o}},dd=+day.slice(8);if(dd===1)e('rent',5000000);if(dd===5)e('wage',6400000);if(dd===12)e('elec',2150000);if(dd===12)e('net',350000);if(dd%5===1)e('ingr',650000);if(dd%9===0)e('repair',180000);if(dd===20)e('comp',900000,'','in');if(dd%7===3)e('buy',1200000);if(!k)e('othx',60000);S.days[day]=D}
+ const ses=(i,ag,mode,it,cust='',ps)=>{const b=S.tables['t'+i];S.sessions[b.id]={id:b.id,table:b.name,mode,rate:b.rate,frate:b.frate,frames:mode==='frame'?3:0,start:now-ag*60000,pausedMs:0,pausedAt:ps?now-4*60000:0,cust,items:Object.fromEntries(it.map(([p,q])=>[p,{name:S.products[p].name,price:S.products[p].price,qty:q}]))}};ses(1,83,'hour',[['p2',3],['f0',2]]);ses(3,47,'frame',[['p1',2]]);ses(4,128,'hour',[['p2',4],['p4',2]],'',1);ses(6,24,'hour',[['p3',2]])}
+async function boot(d){if(d?.view){view=V[d.view]&&d.view!=='setup'?d.view:'home';rng=d.rng||rng;flt=d.flt||flt;if(d.dlg?.n)hotD=d}chrome();
+ if(d?.demo){A.demo();if(d.view!=='setup')go(d.view);if(inC)claude.use('db').then(x=>x&&dbBE(x));return}
+ if(inC){const db=await claude.use('db');if(db)dbBE(db);else if(!be)noStore();return}
+ S=real;try{be=realBE=await idbBE()}catch(e){console.error(e);return noStore()}start()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,rng,flt,demo:be===memBE,dlg:live(),f:dlg?[...document.querySelectorAll('#dlg input,#dlg select')].filter(e=>e.id).map(e=>[e.id,/radio|checkbox/.test(e.type)?e.checked:e.value]):[]}));
+window.__t={calc,get S(){return S}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
