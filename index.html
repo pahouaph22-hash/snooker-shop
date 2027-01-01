@@ -35,8 +35,8 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;font-weight:600;colo
 header{background:var(--carpet2);color:#fff;position:sticky;top:0;z-index:5}
 header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:8px}
 #shop{font-weight:800;font-size:18px;flex:1 0 130px}
-.bx{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}.bx tr:last-child td{border-bottom:0}@media(min-width:901px){.bxs{max-height:520px;overflow:auto}.bxs th{position:sticky;top:0;background:var(--bg)}}.bk{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 80px;gap:6px}@media(max-width:600px){.bk{grid-template-columns:1fr 1fr 76px;padding-bottom:8px}.bk>:first-child{grid-column:1/-1}}nav{display:flex;flex-wrap:wrap}nav button,#lang{background:none;border:0;color:#f3d9de;border-radius:8px;padding:6px 12px}#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}nav button[aria-current=page]{background:#fff;color:var(--carpet2)}
-#bell{background:none;border:0;color:#f3d9de}#bell[hidden]{display:none}#bell span,#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}#lang{width:auto;min-height:44px}#lang option{color:#230d13;background:#fff}
+.ab{background:var(--bg);color:var(--ink);padding:20px;border-radius:14px;display:grid;gap:14px}.band .ab .mute{color:var(--mute)}.bx{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}.bx tr:last-child td{border-bottom:0}@media(min-width:901px){.bxs{max-height:520px;overflow:auto}.bxs th{position:sticky;top:0;background:var(--bg)}}.bk{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 80px;gap:6px}@media(max-width:600px){.bk{grid-template-columns:1fr 1fr 76px;padding-bottom:8px}.bk>:first-child{grid-column:1/-1}}nav{display:flex;flex-wrap:wrap}nav button,#lang{background:none;border:0;color:#f3d9de;border-radius:8px;padding:6px 12px}#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}nav button[aria-current=page]{background:#fff;color:var(--carpet2)}
+#net{font-size:13px;color:#f3d9de;white-space:nowrap}#net::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#4fd694;margin-right:5px}#net.w::before{background:var(--yel)}#net.b::before{background:#ff6b6b}#net[hidden]{display:none}#bell{background:none;border:0;color:#f3d9de}#bell[hidden]{display:none}#bell span,#nb:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:var(--yel);color:#2a0b12;font-size:13px;line-height:20px;text-align:center}#lang{width:auto;min-height:44px}#lang option{color:#230d13;background:#fff}
 @media(max-width:820px){header .w{gap:2px 4px}#shop{flex:1 1 60px;overflow-wrap:anywhere}#bell,#lang{padding-inline:8px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(6,1fr)}nav button{padding:6px 1px;font-size:14px}}
 #demo{background:var(--yel);color:#2a0b12;padding-block:6px}#demo[hidden]{display:none}#demo button{background:#2a0b12;color:#fff;border:0}
 main{padding-bottom:64px}main>section{padding-block:28px 8px}
@@ -61,7 +61,7 @@ dialog>div{padding:18px;display:grid;gap:16px}dialog form{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px}
 .hb{display:grid;grid-template-columns:7.5em 1fr auto;gap:10px;align-items:center;padding:6px 0}.hb u{display:block;height:14px;border-radius:0 3px 3px 0;background:var(--baize)}
 </style>
-<header><div class="w"><div id="shop">ຮ້ານສະນຸກເກີ</div><nav id="nav"></nav><button id="bell" data-a="log" hidden></button><select id="lang" aria-label="ພາສາ / Language"><option value="0">ລາວ</option><option value="1">ไทย</option><option value="2">English</option></select></div></header>
+<header><div class="w"><div id="shop">ຮ້ານສະນຸກເກີ</div><span id="net" role="status" hidden></span><nav id="nav"></nav><button id="bell" data-a="log" hidden></button><select id="lang" aria-label="ພາສາ / Language"><option value="0">ລາວ</option><option value="1">ไทย</option><option value="2">English</option></select></div></header>
 <div id="demo" hidden><div class="w row sp"><span id="demot"></span><button data-a="exitDemo" id="demob"></button></div></div>
 <div id="prev" hidden style="background:#fff;color:#8f0d22;padding-block:8px;font-weight:600"><div class="w"></div></div>
 <main id="main"><section class="w"><p>ກຳລັງໂຫຼດຂໍ້ມູນ…</p></section></main>
@@ -151,6 +151,37 @@ row1|ເພີ່ມແຖວ|เพิ่มแถว|Add row
 row5|ເພີ່ມ 5 ແຖວ|เพิ่ม 5 แถว|Add 5 rows
 boxS|ສິນຄ້າເຂົ້າສະຕ໋ອກ|สินค้าเข้าสต็อก|Stock purchases
 boxO|ລາຍການອື່ນ|รายการอื่น|Other entries
+login|ເຂົ້າລະບົບ|เข้าสู่ระบบ|Sign in
+loginS|ເຂົ້າລະບົບເພື່ອເຫັນຂໍ້ມູນຮ້ານຊຸດດຽວກັນທຸກເຄື່ອງ.|เข้าสู่ระบบเพื่อเห็นข้อมูลร้านชุดเดียวกันทุกเครื่อง|Sign in to see the same shop data on every device.
+email|ອີເມວ|อีเมล|Email
+pass|ລະຫັດຜ່ານ|รหัสผ่าน|Password
+passN|ລະຫັດຜ່ານໃໝ່ (ຢ່າງໜ້ອຍ 8 ຕົວ)|รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)|New password (at least 8 characters)
+code|ລະຫັດຕັ້ງຮ້ານ|รหัสตั้งร้าน|Setup code
+first|ຕັ້ງບັນຊີເຈົ້າຂອງຄັ້ງທຳອິດ|ตั้งบัญชีเจ้าของครั้งแรก|Create the owner account
+firstS|ໃຊ້ລະຫັດຕັ້ງຮ້ານທີ່ໄດ້ຮັບ. ລະຫັດໃຊ້ໄດ້ເທື່ອດຽວ.|ใช้รหัสตั้งร้านที่ได้รับ รหัสใช้ได้ครั้งเดียว|Use the setup code you were given. It works once.
+mkacc|ສ້າງບັນຊີ|สร้างบัญชี|Create account
+useLocal|ໃຊ້ເຄື່ອງດຽວ ໂດຍບໍ່ເຂົ້າລະບົບ|ใช้เครื่องเดียวโดยไม่เข้าสู่ระบบ|Use this device only, without signing in
+badlogin|ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກ|อีเมลหรือรหัสผ่านไม่ถูกต้อง|Wrong email or password
+badcode|ລະຫັດຕັ້ງຮ້ານບໍ່ຖືກ, ໃຊ້ແລ້ວ ຫຼື ໝົດອາຍຸ|รหัสตั้งร้านไม่ถูกต้อง ใช้แล้ว หรือหมดอายุ|The setup code is wrong, used or expired
+mailused|ອີເມວນີ້ມີບັນຊີແລ້ວ|อีเมลนี้มีบัญชีแล้ว|This email already has an account
+noshop|ບັນຊີນີ້ບໍ່ມີສິດເຂົ້າຮ້ານໃດ|บัญชีนี้ไม่มีสิทธิ์เข้าร้านใด|This account has no shop
+nonet|ເຊື່ອມຕໍ່ອິນເຕີເນັດບໍ່ໄດ້. ລອງໃໝ່.|เชื่อมต่ออินเทอร์เน็ตไม่ได้ ลองใหม่|No internet connection. Try again.
+online|ອອນລາຍ|ออนไลน์|Online
+sending|ກຳລັງສົ່ງ|กำลังส่ง|Sending
+offline|ອອບລາຍ, ລໍສົ່ງ|ออฟไลน์ รอส่ง|Offline, waiting
+relog|ຕ້ອງເຂົ້າລະບົບຄືນ|ต้องเข้าสู่ระบบอีกครั้ง|Sign in again
+acct|ບັນຊີອອນລາຍ|บัญชีออนไลน์|Online account
+acctN|ຂໍ້ມູນບັນທຶກໃນເຄື່ອງກ່ອນ ແລ້ວສົ່ງຂຶ້ນອອນລາຍ. ເນັດຕັດກໍຂາຍໄດ້, ເນັດມາຈະສົ່ງໃຫ້ເອງ.|ข้อมูลบันทึกในเครื่องก่อนแล้วส่งขึ้นออนไลน์ เน็ตหลุดก็ขายได้ เน็ตกลับมาจะส่งให้เอง|Data is saved on the device first, then sent online. You can sell while offline; it syncs when the connection returns.
+acctL|ຕອນນີ້ຂໍ້ມູນຢູ່ໃນເຄື່ອງນີ້ເຄື່ອງດຽວ. ເຂົ້າລະບົບເພື່ອເກັບໄວ້ອອນລາຍ ແລະ ໃຊ້ໄດ້ຫຼາຍເຄື່ອງ.|ตอนนี้ข้อมูลอยู่ในเครื่องนี้เครื่องเดียว เข้าสู่ระบบเพื่อเก็บออนไลน์และใช้หลายเครื่อง|Data is only on this device. Sign in to keep it online and use several devices.
+logout|ອອກຈາກລະບົບ|ออกจากระบบ|Sign out
+waitout|ຍັງມີຂໍ້ມູນທີ່ບໍ່ທັນສົ່ງຂຶ້ນ. ຕໍ່ເນັດກ່ອນອອກຈາກລະບົບ|ยังมีข้อมูลที่ยังไม่ส่งขึ้น ต่อเน็ตก่อนออกจากระบบ|Some data is not sent yet. Connect before signing out
+migT|ຍ້າຍຂໍ້ມູນຮ້ານຂຶ້ນອອນລາຍ|ย้ายข้อมูลร้านขึ้นออนไลน์|Move the shop online
+migS|ພົບຂໍ້ມູນຮ້ານໃນເຄື່ອງນີ້. ສຳເນົາໃນເຄື່ອງຈະຍັງຢູ່.|พบข้อมูลร้านในเครื่องนี้ สำเนาในเครื่องจะยังอยู่|Shop data was found on this device. The local copy stays.
+migB|ຍ້າຍຂຶ້ນອອນລາຍ|ย้ายขึ้นออนไลน์|Move online
+migNew|ບໍ່ເອົາ, ເລີ່ມຮ້ານໃໝ່|ไม่เอา เริ่มร้านใหม่|No, start a new shop
+migOK|ຍ້າຍຂຶ້ນຄົບແລ້ວ|ย้ายขึ้นครบแล้ว|Everything moved
+migBad|ຂໍ້ມູນຂຶ້ນບໍ່ຄົບ. ສຳເນົາໃນເຄື່ອງຍັງຢູ່. ລອງອີກ.|ข้อมูลขึ้นไม่ครบ สำเนาในเครื่องยังอยู่ ลองอีกครั้ง|Not everything was sent. The local copy is safe. Try again.
+dupB|ໂຕະນີ້ຖືກຄິດເງິນຈາກເຄື່ອງອື່ນແລ້ວ. ບິນຊ້ຳຖືກຍົກເລີກ.|โต๊ะนี้ถูกคิดเงินจากเครื่องอื่นแล้ว บิลซ้ำถูกยกเลิก|This table was already billed on another device. The duplicate was dropped.
 payOn|ຈົດຕົ້ນທຶນສະຕ໋ອກເປັນລາຍຈ່າຍມື້ນີ້|บันทึกต้นทุนสต็อกเป็นรายจ่ายวันนี้|Record the stock cost as an expense today
 paySum|ລາຍຈ່າຍມື້ນີ້|รายจ่ายวันนี้|Expense today
 bookN|ຕົ້ນທຶນສິນຄ້ານັບເປັນລາຍຈ່າຍໃນວັນທີ່ເພີ່ມສະຕ໋ອກ. ກຳໄລທີ່ຫັກສະເພາະຕົ້ນທຶນຂອງທີ່ຂາຍໄປ ເບິ່ງໄດ້ໃນໜ້າລາຍງານ.|ต้นทุนสินค้านับเป็นรายจ่ายในวันที่เพิ่มสต็อก กำไรที่หักเฉพาะต้นทุนของที่ขายไปดูได้ในหน้ารายงาน|Goods count as an expense on the day stock is added. Profit after the cost of goods actually sold is on the Reports page.
@@ -340,6 +371,7 @@ let tt;const toast=m=>{const o=$('#toast');o.textContent=m;try{if(o.matches(':po
 const vals=o=>Object.values(o||{}),byName=(a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true});
 /* ---------- ຂໍ້ມູນ ---------- */
 const blank=()=>({config:{},tables:{},products:{},sessions:{},days:{}});
+const onWeb=!window.claude?.use&&/^https?:/.test(location.protocol)&&window===window.top;let cloud=null;
 let S=blank(),be=null,view='home',ready=false,rng={p:'today'},flt={q:'',s:'all'};
 const inC=!!window.claude?.use,COLS=['config','tables','products','sessions','days'];
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==='object'?merge(o[k],b[k]):b[k];return o};
@@ -348,6 +380,9 @@ let q=Promise.resolve();
 const wr=f=>{const r=q.then(f);q=r.catch(()=>{});return r};
 const clean=o=>JSON.parse(JSON.stringify(o));
 const put=(p,d)=>wr(async()=>{d=clean(d);await be.put(p,d);apply(p,d);fill()}),patch=(p,d)=>wr(async()=>{d=clean(d);await be.patch(p,d);apply(p,d,1);fill()}),del=p=>wr(async()=>{await be.del(p);apply(p,null);fill()});
+const multi=ops=>wr(async()=>{ops=clean(ops);if(be.multi)await be.multi(ops);for(const o of ops){const{t:k,p,d,n}=o,c=p.split('/');if(k==='inc'){const x=S.products[c[1]];if(!x)continue;const q={stock:x.stock+n};if(!be.multi)await be.patch(p,q);apply(p,q,1);continue}
+ if(!be.multi)await(k==='del'?be.del(p):k==='put'?be.put(p,d):be.patch(p,d));if(k==='del')apply(p,null);else apply(p,d,k==='merge')}fill()});
+const incS=(id,n)=>({t:'inc',p:'products/'+id,n}),stockOps=(items,sg)=>Object.entries(items||{}).filter(([id,i])=>S.products[id]&&i.qty&&trk(S.products[id])).map(([id,i])=>incS(id,sg*i.qty));
 const memBE={put:async()=>{},patch:async()=>{},del:async()=>{}};
 async function idbBE(){
  const db=await new Promise((ok,no)=>{const r=indexedDB.open('snooker-shop',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -414,6 +449,7 @@ const billTbl=l=>tbl([[t('billno')],[t('time')],[t('table')],[t('cust')],[t('tot
 const C=['#c8142c','#c8142c','#c8142c','#c8142c','#ffd22e','#1c4fc4','#f08bb0','#111','#7a3f1d','#fff'];
 const balls=(on,seed)=>{let o='';if(!on){for(let r=0;r<4;r++)for(let i=0;i<=r;i++)o+=ball(38+r*12,50+(i-r/2)*13,C[0]);o+=ball(88,50,'#111')}else{let h=[...seed].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);C.forEach((c,i)=>{h=(h*1103515245+12345)&0x7fffffff;const x=12+(i%5)*19+(h%8),y=18+Math.floor(i/5)*38+((h>>8)%22);o+=ball(x,y,c)})}return`<svg viewBox="0 0 110 100" aria-hidden="true">${o}</svg>`},ball=(x,y,c)=>`<ellipse cx="${x+1.5}" cy="${y+2.5}" rx="6" ry="5.5" fill="#04301f" opacity=".5"/><circle cx="${x}" cy="${y}" r="5.8" fill="${c}"/><circle cx="${x-1.8}" cy="${y-2}" r="1.5" fill="#fff" opacity=".8"/>`;
 const missB=(ids,k)=>ids.length?`<div class="row sp" style="border:2px solid var(--red);background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:12px"><span><b class="red">${t(k)}: ${ids.length}</b><br>${ids.map(i=>esc(S.products[i].name)).join(', ')}</span><button class="y" data-a="costs">${t('setcost')}</button></div>`:'',noCost=()=>vals(S.products).filter(p=>trk(p)&&!p.cost).sort(byName);
+const authV=(a,b)=>`<section class="band"><div class="w two" style="align-items:center"><div style="display:grid;gap:12px">${a}<div class="tb on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i>${balls(1,'login')}</div></div>${b}</div></section>`;
 const V={
 home:{shell:()=>`<section class="band"><div class="w"><div class="row sp"><div class="fig" id="hf"></div><div class="row"><button class="y" data-a="sess" data-x="counter">${t('counter')}</button><button data-a="entry" data-x="out">${t('addout')}</button></div></div><div id="hl"></div><div id="hall"></div></div></section><section class="w"><h2>${t('recent')}</h2><div id="hb"></div></section>`,
  fill(){const ts=vals(S.tables).sort(byName),ss=vals(S.sessions),d=tday(),r=calc(d,d);
@@ -450,8 +486,11 @@ rep:{shell:()=>`<section class="w" style="display:grid;gap:20px"><div class="row
  cx(r){r=r||calc(...span());const e=num($('#c-float').value)+r.cashIn-r.cashOut,c=$('#c-count').value,d=num(c)-e;$('#cx').innerHTML=`${t('expect')}: <b>${neg(e)} ₭</b>${c?`, ${t('diff')}: <b class="${d?'red':'ok'}">${neg(d)} ₭</b>`:''}`}},
 set:{shell(){const c=cfg();return`<section class="w" style="display:grid;gap:36px"><div><div class="row sp"><h1>${t('tabset')}</h1><button class="y" data-a="tab" data-x="">${t('addtab')}</button></div><div id="tl"></div></div>
  <form data-f="shop" style="display:grid;gap:14px"><h2>${t('shopset')}</h2><div class="g2">${inp('s-name',t('shopname'),c.name,'required')}${inp('s-phone',t('phone'),c.phone)}${inp('s-addr',t('addr'),c.addr)}${inp('s-foot',t('foot'),c.foot,`placeholder="${t('thanks')}"`)}</div><div class="g2"><label for="s-paper">${t('paper')}<select id="s-paper"><option value="80" ${c.paper==80?'selected':''}>80 mm</option><option value="58" ${c.paper==58?'selected':''}>58 mm</option></select></label>${inp('s-step',t('step'),c.step,'type="number" min="1" max="60"')}${inp('s-min',t('min'),c.min,'type="number" min="0" max="240"')}${money('s-rnd',t('rnd'),c.rnd)}${inp('s-cut',t('cut'),c.cut,'type="number" min="0" max="12"')}</div><p class="sm mute">${t('cutN')}</p><div class="row"><label for="s-qr" style="flex:1 1 240px">${t('qr')}<input type="file" id="s-qr" accept="image/*"></label><span id="qrp"></span></div><div><button class="y">${t('save')}</button></div></form>
- <div style="display:grid;gap:10px"><h2>${t('backup')}</h2>${inC?'':`<p>${t('bkLocal')}</p>`}<div class="row"><button data-a="backup">${t('bksave')}</button><label for="bkf">${t('bkload')}<input type="file" id="bkf" accept=".json"></label></div><div class="row" style="align-items:end"><button data-a="bkcopy">${t('bkcopy')}</button><form data-f="paste" class="row" style="flex:1 1 280px;align-items:end"><label for="bkp" style="flex:1">${t('bkpaste')}<input id="bkp" autocomplete="off"></label><button>${t('bkload')}</button></form></div><p class="sm mute">${t('bkN')}</p></div></section>`},
+ ${cloud?`<div style="display:grid;gap:10px"><h2>${t('acct')}</h2><p>${esc(cloud.email)}</p><p class="sm mute">${t('acctN')}</p><div><button data-a="logout">${t('logout')}</button></div></div>`:onWeb?`<div style="display:grid;gap:10px"><h2>${t('acct')}</h2><p>${t('acctL')}</p><div><button class="y" data-a="nav" data-x="login">${t('login')}</button></div></div>`:''}<div style="display:grid;gap:10px"><h2>${t('backup')}</h2>${inC||cloud?'':`<p>${t('bkLocal')}</p>`}<div class="row"><button data-a="backup">${t('bksave')}</button><label for="bkf">${t('bkload')}<input type="file" id="bkf" accept=".json"></label></div><div class="row" style="align-items:end"><button data-a="bkcopy">${t('bkcopy')}</button><form data-f="paste" class="row" style="flex:1 1 280px;align-items:end"><label for="bkp" style="flex:1">${t('bkpaste')}<input id="bkp" autocomplete="off"></label><button>${t('bkload')}</button></form></div><p class="sm mute">${t('bkN')}</p></div></section>`},
  fill(){const l=vals(S.tables).sort(byName);$('#tl').innerHTML=tbl([[t('name')],[t('rate'),'r'],[t('frate'),'r']],l.map(x=>[`data-a="tab" data-x="${esc(x.id)}" tabindex="0"`,`<b>${esc(x.name)}</b>`,fm(x.rate),x.frate?fm(x.frate):'–']),'');const c=cfg();$('#qrp').innerHTML=c.qr?.startsWith('data:image/')?`<img src="${esc(c.qr)}" alt="QR" width="88"> <button type="button" class="d" data-a="qrdel">${t('qrdel')}</button>`:''}},
+login:{shell:()=>authV(`<h1>${t('login')}</h1><p>${t('loginS')}</p>`,`<form data-f="login" class="ab">${inp('a-mail',t('email'),'','type="email" autocomplete="username" required')}${inp('a-pass',t('pass'),'','type="password" autocomplete="current-password" required')}<button class="y">${t('login')}</button><button type="button" data-a="nav" data-x="signup">${t('first')}</button>${ls('snk-moved')?'':S.config.shop?`<button type="button" data-a="nav" data-x="set">${t('back')}</button>`:`<button type="button" data-a="local">${t('useLocal')}</button>`}</form>`),fill(){}},
+signup:{shell:()=>authV(`<h1>${t('first')}</h1><p>${t('firstS')}</p>`,`<form data-f="signup" class="ab">${inp('a-code',t('code'),'','autocomplete="off" required')}${inp('a-shop',t('shopname'),S.config.shop?.name||'','required')}${inp('a-mail',t('email'),'','type="email" autocomplete="username" required')}${inp('a-pass',t('passN'),'','type="password" autocomplete="new-password" minlength="8" required')}<button class="y">${t('mkacc')}</button><button type="button" data-a="nav" data-x="login">${t('back')}</button></form>`),fill(){}},
+migrate:{shell:()=>authV(`<h1>${t('migT')}</h1><p>${t('migS')}</p>`,`<div class="ab"><div class="fig">${[['home','tables'],['stock','products']].map(([l,c])=>`<div><span class="mute">${t(l)}</span><b>${Object.keys(mig[c]).length}</b></div>`).join('')}<div><span class="mute">${t('bills')}</span><b>${vals(mig.days).reduce((a,d)=>a+Object.keys(d.b||{}).length,0)}</b></div></div><button class="y" data-a="migrate">${t('migB')}</button><button data-a="migNew">${t('migNew')}</button></div>`),fill(){}},
 setup:{shell:()=>`<section class="band"><div class="w two" style="align-items:center"><div style="display:grid;gap:12px"><h1>${t('setupT')}</h1><p>${t('setupS')}</p><div><button data-a="demo">${t('trydemo')}</button></div><div class="tb on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i>${balls(1,'setup')}</div></div><form data-f="setup" style="background:var(--bg);color:var(--ink);padding:20px;border-radius:14px;display:grid;gap:14px">${inp('u-name',t('shopname'),'','required')}${inp('u-phone',t('phone'))}<div class="g2">${inp('u-n',t('ntab'),'','type="number" min="1" max="40" required')}${money('u-rate',t('rate')+' (₭)','','required')}${money('u-frate',t('frate')+' (₭)')}</div><button class="y">${t('begin')}</button></form></div></section>`,fill(){}}
 };
 /* ---------- ໜ້າຕ່າງຍ່ອຍ ---------- */
@@ -484,7 +523,7 @@ const buyE=(p,q,amt)=>addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',ca
 const whoF=()=>inp('w-who',t('who'),ls('snk-who')||'','required'),who=()=>{const n=v('w-who');ls('snk-who',n);return n};
 const logH=l=>`<div>${l.map(i=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><div class="row sp"><b>${i.seen?'':`<span class="red">${t('isnew')}: </span>`}${t(i.k)}, ${i.table?esc(i.table):t('counter')}</b><span class="sm mute">${dm(iso(new Date(i.t)))} ${hm(i.t)}</span></div><div>${esc(i.what||'')}${i.amt?` <b class="red">(-${kip(i.amt)})</b>`:''}</div><div class="sm mute">${t('who')}: ${esc(i.who||'–')}${i.why?`, ${t('reason')}: ${esc(i.why)}`:''}</div></div>`).join('')}</div>`;
 const rcBox=()=>`<img id="rc" alt="${t('inv')}"><div class="row" style="justify-content:center"><button class="y" data-a="print">${t(inC?'png':'print')}</button>${inC?'':`<button data-a="png">${t('png')}</button>`}</div>${inC?`<p class="sm mute" style="text-align:center">${t('pngNote')}</p>`:''}`;
-let dlg=null,rc=null;
+let dlg=null,rc=null;const NONAV=['setup','login','signup','migrate'];
 const sessOf=x=>S.sessions[x]||(x==='counter'?{id:'counter',mode:'none',table:'',start:Date.now(),items:{},cust:''}:null);
 const sumS=(x,now)=>{const s=sessOf(x);return s?fee(s,now)+goods(s):0};
 const live=()=>({n:dlg&&dlg.n,x:dlg&&dlg.x});
@@ -530,46 +569,96 @@ async function saveF(filename,data){if(inC){const d=await claude.use('downloads'
 const png=()=>new Promise(ok=>rc.cv.toBlob(ok,'image/png')).then(b=>saveF('bill-'+rc.name+'.png',b));
 async function printR(){if(inC)return png();const w=rc.paper,h=Math.ceil(w*rc.cv.height/rc.cv.width)+4;$('#print').innerHTML=`<style>@page{size:${w}mm ${h}mm;margin:0}</style><img alt="">`;const i=$('#print img');i.src=rc.cv.toDataURL();await i.decode();window.print()}
 /* ---------- ຄຳສັ່ງ ---------- */
-const stockBy=async(items,sg)=>{for(const[id,i]of Object.entries(items||{})){const p=S.products[id];if(p&&i.qty&&trk(p))await patch('products/'+id,{stock:p.stock+sg*i.qty})}};
 const addE=(day,e)=>patch('days/'+day,{day,e:{[e.id]:e}});
 const A={
  nav:x=>go(x),async x(){const d=dlg;hide();if(d?.n==='sess'&&await lock(d.x))toast(t('orderOK'))},async saveO(){if(await lock(dlg.x))toast(t('orderOK'))},oedit:id=>show('oedit',[dlg.x,id]),log:()=>show('log'),async seen(){const n=Date.now(),g={};for(const l of unseen())(g[l.day]??={})[l.id]={seen:n};for(const d in g)await patch('days/'+d,{l:g[d]});show('log')},demo(){if(be&&be!==memBE)realBE=be;demo();be=memBE;ready=true;lastUn=null;view='home';$('#demo').hidden=false;chrome();go('home')},
  exitDemo(){$('#demo').hidden=true;if(dlg)hide();if(!realBE){be=null;ready=false;S=real;return noStore()}S=real;be=realBE;lastUn=null;start()},
  open:x=>show('open',x),sess:x=>show('sess',x),drop:x=>show('drop',x),pre:async x=>{await lock(x);show('pre',x)},
  pay:async x=>{if(sumS(x,Date.now())<=0)return toast(t('empty'));await lock(x);show('pay',{x,now:Date.now()})},bill:x=>show('bill',x),entry:x=>show('entry',[x]),buy:x=>show('entry',['out',x]),
- entryEdit:x=>{const[d,i]=x.split('/');show('entry',[S.days[d].e[i].dir,'',x])},prod:x=>show('prod',x),addRow:(k,b)=>addRow(b.parentElement.previousElementSibling,+k),costs:()=>show('costs'),prodS:x=>show('prod',['',x]),bulk:x=>show('bulk',x),tab:x=>show('tab',x),
+ entryEdit:x=>{const[d,i]=x.split('/');show('entry',[S.days[d].e[i].dir,'',x])},prod:x=>show('prod',x),logout:()=>cloudOut(),migrate:()=>migrate(),migNew(){mig=null;view='setup';start()},local:()=>useLocal(),addRow:(k,b)=>addRow(b.parentElement.previousElementSibling,+k),costs:()=>show('costs'),prodS:x=>show('prod',['',x]),bulk:x=>show('bulk',x),tab:x=>show('tab',x),
  async pause(x){const s=S.sessions[x],n=Date.now();await put('sessions/'+x,s.pausedAt?{...s,pausedMs:(s.pausedMs||0)+n-s.pausedAt,pausedAt:0}:{...s,pausedAt:n})},
  async fr(d){const x=dlg.x,s=S.sessions[x];if(+d<0){if(s.frames<2)return;await addL({k:'lf',sid:sidOf(s),table:s.table,what:s.frames+' → '+(s.frames-1)+' '+t('frame'),amt:s.frate,who:ls('snk-who')||''})}await patch('sessions/'+x,{frames:Math.max(1,s.frames+ +d)})},
  async qty(a){const[id,d]=a.split(':'),x=dlg.x,s=sessOf(x),p=S.products[id];if(+d>0&&p&&trk(p)&&avail(p)<=0){show('restock',[id,x]);return toast(p.name+': '+t('out'))}const o=s.items?.[id]||{name:p.name,price:p.price,qty:0};const n={...s,items:{...s.items,[id]:{...o,qty:Math.max(o.ok||0,o.qty+ +d)}}};if(!n.items[id].qty)delete n.items[id];if(x==='counter'&&!Object.keys(n.items).length){if(S.sessions.counter)await del('sessions/counter')}else await put('sessions/'+x,n);if(+d>0&&p&&lvl(p))toast(p.name+': '+lvlT(p))},
  restock:x=>show('restock',[x,'']),rq(v){$('#r-qty').value=fm(num($('#r-qty').value)+ +v);rsCalc()},
  qk(v){$('#p-recv').value=fm(v);payCalc()},print:()=>printR(),png:()=>png(),
  async entryKeep(x){const[d,i]=x.split('/');await patch('days/'+d,{e:{[i]:{del:true}}});hide();toast(t('deleted'))},
- async entryDel(x){const[d,i]=x.split('/'),e=S.days[d].e[i];await patch('days/'+d,{e:{[i]:{del:true}}});const p=S.products[e.pid];if(e.cat==='buy'&&p){const k=p.stock-e.qty;await patch('products/'+p.id,{stock:k,cost:k>0&&e.amt?Math.max(0,(p.stock*p.cost-e.amt)/k):p.cost})}hide()},
+ async entryDel(x){const[d,i]=x.split('/'),e=S.days[d].e[i];await patch('days/'+d,{e:{[i]:{del:true}}});const p=S.products[e.pid];if(e.cat==='buy'&&p){const k=p.stock-e.qty;await multi([{t:'merge',p:'products/'+p.id,d:{cost:k>0&&e.amt?Math.max(0,(p.stock*p.cost-e.amt)/k):p.cost}},incS(p.id,-e.qty)])}hide()},
  prodDel(x){if(resv(x)>0)return toast(t('delBusy'));show('prodDel',x)},async tabDel(x){if(S.sessions[x])return toast(t('busyT'));await del('tables/'+x);hide()},
  async qrdel(){await put('config/shop',{...cfg(),qr:''})},
  async bkcopy(){await navigator.clipboard.writeText(JSON.stringify({app:'snooker-shop',v:1,data:S}));toast(t('copied'))},
  backup:()=>saveF('snooker-backup-'+iso(new Date())+'.json',JSON.stringify({app:'snooker-shop',v:1,data:S})),
  csv(){const[a,b]=span(),r=calc(a,b),Q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},o=[[t('pl'),a,b],[t('tableFee'),r.fee],[t('goods'),r.goods],[t('discL'),-r.disc],[t('netrev'),r.rev],[t('cogs'),-R(r.cogs)],[t('gp'),R(r.gp)],...Object.entries(r.inc).map(([k,v])=>[t(k),v]),...Object.entries(r.x).map(([k,v])=>[t(k),-v]),[t('adj'),-R(r.adj)],[t('np'),R(r.np)],[],[t('billno'),t('date'),t('time'),t('table'),t('cust'),t('tableFee'),t('goods'),t('discL'),t('total'),t('owe'),t('status')],...allB().filter(k=>k.day>=a&&k.day<=b).sort((a,b)=>a.end-b.end).map(k=>[k.no,k.day,hm(k.end),k.table,k.cust,k.fee,goods(k),k.disc,k.total,dueOf(k),k.void?t('voided'):'']),[],[t('date'),t('cat'),t('note'),t('paidby'),t('cin'),t('cout')],...allE().filter(e=>e.day>=a&&e.day<=b).map(e=>[e.day,t(e.cat),e.note,e.cat==='adj'?t('noncash'):t(e.m),e.dir==='in'?e.amt:'',e.dir==='out'?R(e.amt):'']),[],[t('logT')],[t('date'),t('time'),t('status'),t('table'),t('note'),t('amount'),t('who'),t('reason')],...allL().filter(l=>l.day>=a&&l.day<=b).sort((a,b)=>a.t-b.t).map(l=>[l.day,hm(l.t),t(l.k),l.table||t('counter'),l.what,l.amt,l.who,l.why])];return saveF(`snooker-${a}-${b}.csv`,'\ufeff'+o.map(l=>l.map(Q).join(',')).join('\r\n'))}
 };
+/* ---------- ອອນລາຍ (Supabase): ບັນທຶກໃນເຄື່ອງກ່ອນ, ສົ່ງຂຶ້ນພາຍຫຼັງ ---------- */
+const SB={url:'https://dtturpxskqfmzrolkhyc.supabase.co',key:'sb_publishable_0gnczyDUyVCb4aRP1dGZEg_IAdL9cR1'},KIND={config:'config',tables:'table',products:'product',sessions:'session'},COL={config:'config',table:'tables',product:'products',session:'sessions'},SUB={b:'bill',e:'entry',l:'log'};
+let sb=null,mig=null;
+async function sbLoad(){if(sb)return sb;if(!window.supabase)await new Promise((ok,no)=>{const k=document.createElement('script');k.src='vendor/supabase.js';k.onload=ok;k.onerror=()=>no(new Error('net'));document.head.append(k)});return sb=window.supabase.createClient(SB.url,SB.key,{auth:{storageKey:'snk-auth'}})}
+const rowsOf=({t:k,p,d,n})=>{const[c,i]=p.split('/');if(c!=='days')return[{a:k,k:KIND[c],id:i,d:k==='inc'?{n}:d||{}}];const o=[];for(const s in SUB)for(const id in d[s]||{})o.push({a:'merge',k:SUB[s],id,day:i,d:d[s][id]});if(d.close)o.push({a:'merge',k:'close',id:i,day:i,d:d.close});return o};
+async function cloudBE(shop,C){
+ const db=await new Promise((ok,no)=>{const r=indexedDB.open('snooker-cloud-'+shop,1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('outbox',{autoIncrement:true});r.result.createObjectStore('meta')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const tx=(st,f,mode='readwrite')=>new Promise((ok,no)=>{const x=db.transaction(st,mode),g=f(x);x.oncomplete=()=>ok(Array.isArray(g)?g.map(q=>q?.result):g?.result);x.onerror=x.onabort=()=>no(x.error||new Error('abort'))});
+ const setC=(p,d)=>{const[c,i]=p.split('/');if(d)C[c][i]=d;else delete C[c][i]};
+ const[ks,vs]=await tx(['kv'],x=>[x.objectStore('kv').getAllKeys(),x.objectStore('kv').getAll()],'readonly');ks.forEach((k,i)=>setC(k,vs[i]));
+ const bc=window.BroadcastChannel?new BroadcastChannel('snooker-cloud'):null,reload=async ps=>{const r=await tx(['kv'],x=>ps.map(p=>x.objectStore('kv').get(p)),'readonly');ps.forEach((p,i)=>setC(p,r[i]));if(S===C&&ready){if(ps.includes('config/shop'))chrome();fill()}};
+ if(bc)bc.onmessage=e=>reload(e.data);
+ const net=async(st,n)=>{n??=await B.pending();const e=$('#net');e.hidden=false;e.className=st==='ok'?'':st==='send'?'w':'b';if(st==='login'){e.dataset.a='nav';e.dataset.x='login';e.style.cursor='pointer'}else{delete e.dataset.a;e.style.cursor=''}e.textContent=st==='ok'?t('online'):st==='send'?t('sending')+' '+n:st==='login'?t('relog'):t('offline')+' '+n};
+ const local=(kv,{t:k,p,d,n})=>{const day=p.startsWith('days/');if(k==='del')return kv.delete(p);if(k==='put'&&!day)return kv.put(d,p);const g=kv.get(p);g.onsuccess=()=>{const o=g.result;if(k==='inc'){if(o)kv.put({...o,stock:o.stock+n},p)}else if(o)kv.put(merge(o,d),p);else if(day)kv.put(d,p)}};
+ let timer=null,again=false,running=false;const kick=(ms=50)=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
+ const push=async list=>{const{data,error}=await sb.rpc('sync_push',{p_shop:shop,p_ops:list});if(error)throw error;return data};
+ async function pull(){let full=false;for(;;){const cur=await tx(['meta'],x=>x.objectStore('meta').get('rev'),'readonly')||0,{data,error}=await sb.from('records').select('kind,id,day,data,deleted,rev').eq('shop_id',shop).gt('rev',cur).order('rev').limit(1000);if(error)throw error;if(!data.length)return true;
+   const by=new Map;for(const r of data){const p=COL[r.kind]?COL[r.kind]+'/'+r.id:'days/'+r.day;(by.get(p)||by.set(p,[]).get(p)).push(r)}let skip=false;
+   await tx(['kv','outbox','meta'],x=>{const q=x.objectStore('outbox').count();q.onsuccess=()=>{if(q.result){skip=true;return}const kv=x.objectStore('kv');for(const[p,rs]of by){if(!p.startsWith('days/')){const r=rs.at(-1);r.deleted?kv.delete(p):kv.put(r.data,p);continue}const g=kv.get(p);g.onsuccess=()=>{const o=clean(g.result||{day:p.slice(5)});for(const r of rs){if(r.kind==='close')o.close=r.data;else{const s={bill:'b',entry:'e',log:'l'}[r.kind];(o[s]??={})[r.id]=r.data}}kv.put(o,p)}}x.objectStore('meta').put(data.at(-1).rev,'rev')}});
+   if(skip)return false;const ps=[...by.keys()];await reload(ps);bc?.postMessage(ps);if(data.length<1000)return true}}
+ async function sync(){if(running){again=true;return}running=true;let st='ok',bad='';
+  try{await sbLoad();const{data:{session}}=await sb.auth.getSession();if(!session)throw{login:navigator.onLine};
+   await(navigator.locks?.request?f=>navigator.locks.request('snk-sync',f):f=>f())(async()=>{for(;;){const[k,o]=await tx(['outbox'],x=>[x.objectStore('outbox').getAllKeys(null,60),x.objectStore('outbox').getAll(null,60)],'readonly');if(k.length){net('send');const res=await push(o);res.forEach(r=>{if(r.s!=='ok')bad=r.s});await tx(['outbox'],x=>{k.forEach(i=>x.objectStore('outbox').delete(i))});continue}
+     if(bad)await tx(['kv','meta'],x=>{x.objectStore('kv').clear();x.objectStore('meta').clear()});if(await pull())break}});
+   if(bad){for(const c of COLS)C[c]={};const all=await tx(['kv'],x=>x.objectStore('kv').getAllKeys(),'readonly');await reload(all);bc?.postMessage(all);toast(t(bad==='dup'?'dupB':'err'))}B.synced=true}
+  catch(e){console.warn('sync',e?.message||e);st=e?.login||e?.code==='42501'||e?.code==='PGRST301'?'login':'off';kick(st==='login'?60000:8000)}
+  running=false;await net(st);if(again){again=false;kick()}return st}
+ const B={pending:()=>tx(['outbox'],x=>x.objectStore('outbox').count(),'readonly'),sync,synced:false,
+  async multi(ops){await tx(['kv','outbox'],x=>{const kv=x.objectStore('kv');ops.forEach(o=>local(kv,o));x.objectStore('outbox').add({id:crypto.randomUUID(),rows:ops.flatMap(rowsOf)})});bc?.postMessage([...new Set(ops.map(o=>o.p))]);kick()},
+  put:(p,d)=>B.multi([{t:'put',p,d}]),patch:(p,d)=>B.multi([{t:'merge',p,d}]),del:p=>B.multi([{t:'del',p}]),
+  async load(data){const rows=COLS.flatMap(c=>Object.entries(data[c]||{}).flatMap(([i,d])=>rowsOf({t:'put',p:c+'/'+i,d})));await tx(['outbox'],x=>{rows.forEach(r=>x.objectStore('outbox').add({id:crypto.randomUUID(),rows:[r]}))});return rows.length},
+  async watch(){await sbLoad();sb.channel('r-'+shop).on('postgres_changes',{event:'*',schema:'public',table:'records',filter:'shop_id=eq.'+shop},()=>kick(150)).subscribe()},
+  async wipe(){db.close();await new Promise(k=>{const r=indexedDB.deleteDatabase('snooker-cloud-'+shop);r.onsuccess=r.onerror=r.onblocked=k})}};
+ addEventListener('online',()=>kick());addEventListener('offline',()=>net('off'));document.addEventListener('visibilitychange',()=>document.hidden||kick());setInterval(()=>document.hidden||kick(),30000);return B}
+const readLocal=()=>new Promise(ok=>{const r=indexedDB.open('snooker-shop',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>ok(null);r.onsuccess=()=>{const o=blank(),s=r.result.transaction('kv').objectStore('kv'),k=s.getAllKeys(),g=s.getAll();g.onsuccess=()=>{k.result.forEach((p,i)=>{const[c,x]=p.split('/');o[c][x]=g.result[i]});r.result.close();ok(o.config.shop?o:null)};g.onerror=()=>ok(null)}});
+async function openCloud(c){cloud=c;real=blank();S=real;try{be=realBE=await cloudBE(c.shop,real)}catch(e){console.error(e);return noStore()}
+ const had=!!S.config.shop;if(had)start();else $('#main').innerHTML=`<section class="w"><p>${t('sending')}…</p></section>`;
+ const st=await be.sync();realBE.watch().catch(()=>{});if(had)return;if(S.config.shop)return start();
+ if(!realBE.synced){if(st==='login')return cloudOut(1);$('#main').innerHTML=`<section class="w" style="display:grid;gap:14px"><p>${t('nonet')}</p><p><button class="y" onclick="location.reload()">${t('login')}</button></p></section>`;return}
+ mig=ls('snk-moved')?null:await readLocal();ready=true;if(mig)go('migrate');else start()}
+async function migrate(){const n=await realBE.load(mig),b=document.querySelector('[data-a=migrate]');if(b)b.textContent=t('sending')+' '+n+'…';await realBE.sync();
+ const cnt=(o,k)=>vals(o.days).reduce((a,d)=>a+Object.keys(d[k]||{}).length,0),ok=!await realBE.pending()&&['tables','products','sessions'].every(c=>Object.keys(mig[c]).every(i=>real[c][i]))&&['b','e','l'].every(k=>cnt(real,k)>=cnt(mig,k));
+ if(!ok){go('migrate');return toast(t('migBad'))}ls('snk-moved','1');mig=null;view='home';start();toast(t('migOK'))}
+async function useLocal(){try{const r=await fetch('shop.json',{cache:'no-store'}),j=r.ok&&await r.json();if(j?.app==='snooker-shop')for(const c of['tables','products','config'])for(const k in j.data[c]||{})await put(c+'/'+k,j.data[c][k])}catch(e){console.warn(e)}view='home';start()}
+async function signIn(mail,pass){try{await sbLoad()}catch(e){return toast(t('nonet'))}const{error}=await sb.auth.signInWithPassword({email:mail,password:pass});if(error)return toast(t(error.status===400?'badlogin':'nonet'));
+ const{data,error:e2}=await sb.from('shop_members').select('shop_id,role').limit(1);if(e2)return toast(t('nonet'));if(!data.length){await sb.auth.signOut({scope:'local'});return toast(t('noshop'))}
+ ls('snk-cloud',JSON.stringify({shop:data[0].shop_id,role:data[0].role,email:mail}));location.reload()}
+async function signUp(){const mail=v('a-mail'),pass=$('#a-pass').value;let r;try{r=await fetch(SB.url+'/functions/v1/owner-setup',{method:'POST',headers:{'content-type':'application/json',apikey:SB.key},body:JSON.stringify({code:v('a-code'),shop:v('a-shop'),email:mail,password:pass})})}catch(e){return toast(t('nonet'))}
+ if(!r.ok){const j=await r.json().catch(()=>({}));return toast(t({code:'badcode',email:'mailused',input:'need'}[j.error]||'err'))}await signIn(mail,pass)}
+async function cloudOut(force){if(!force&&await realBE.pending())return toast(t('waitout'));try{await sbLoad();await sb.auth.signOut({scope:'local'})}catch(e){}if(!force)await realBE.wipe();try{localStorage.removeItem('snk-cloud')}catch(e){}location.reload()}
 async function restore(txt){let j;try{j=JSON.parse(txt)}catch(e){}if(j?.app!=='snooker-shop')return toast(t('badfile'));const np=vals(j.data?.products);for(const o of vals(S.products))if(!resv(o.id)&&np.some(n=>n.id!==o.id&&n.name===o.name))await del('products/'+o.id);for(const c of COLS)for(const k in j.data[c]||{})await put(c+'/'+k,j.data[c][k]);chrome();go('home');toast(t('saved'))}
 async function backfill(id,c){if(!(c>0))return;for(const d of vals(S.days)){const b={};for(const k of vals(d.b))if(k.items?.[id]&&!k.items[id].cost)b[k.id]={items:{[id]:{cost:c}}};if(Object.keys(b).length)await patch('days/'+d.day,{b})}}
 async function addStock(p,qn,amt,m,note,day,low){const h=trk(p)?p.stock:0,k=Math.max(0,h),c=trk(p)?p.cost:0,nc=!amt?c:!c?amt/qn:(k*c+amt)/(k+qn);
- await addE(day,{id:uid(),day,t:Date.now(),dir:'out',cat:'buy',amt,m,pid:p.id,qty:qn,note:p.name+' × '+fm(qn)+(note?', '+note:'')});await patch('products/'+p.id,{track:true,stock:h+qn,cost:nc,...(low===undefined?{}:{low})});if(!c)await backfill(p.id,nc)}
+ await addE(day,{id:uid(),day,t:Date.now(),dir:'out',cat:'buy',amt,m,pid:p.id,qty:qn,note:p.name+' × '+fm(qn)+(note?', '+note:'')});await multi([{t:'merge',p:'products/'+p.id,d:{track:true,...(trk(p)?{}:{stock:0}),cost:nc,...(low===undefined?{}:{low})}},incS(p.id,qn)]);if(!c)await backfill(p.id,nc)}
 const v=i=>$('#'+i).value.trim(),pick=n=>$(`[name="${n}"]:checked`)?.value;
 const Fm={
+ async login(){await signIn(v('a-mail'),$('#a-pass').value)},async signup(){await signUp()},
  async setup(){const n=Math.min(40,num(v('u-n'))),rate=num(v('u-rate'));if(!rate||!n)return toast(t('need'));for(let i=1;i<=n;i++)await put('tables/t'+i,{id:'t'+i,name:t('table')+' '+i,rate,frate:num(v('u-frate'))});const c={...cfg(),name:v('u-name'),phone:v('u-phone')};await put('config/shop',c);start()},
  async open(f){const x=f.dataset.x,b=S.tables[x],m=pick('o-mode');await put('sessions/'+x,{id:x,table:b.name,mode:m,rate:b.rate,frate:b.frate||0,frames:m==='frame'?1:0,start:Date.now()-Math.max(0,num(v('o-ago')))*60000,pausedMs:0,pausedAt:0,items:{},cust:v('o-cust')});show('sess',x)},
  async drop(f){const x=f.dataset.x,s=S.sessions[x];if(!s)return hide();await addL({k:'ld',sid:sidOf(s),table:s.table,what:[t('start')+' '+hm(s.start),...vals(s.items).map(i=>i.name+' × '+i.qty)].join(', '),amt:sumS(x,Date.now()),who:who(),why:v('d-why')});await del('sessions/'+x);hide()},
  async oedit(){const[x,id]=dlg.x,s=S.sessions[x],i=s?.items?.[id];if(!i)return hide();const n=Math.floor(num(v('o-new')));if(n<0||n>=i.ok)return toast(t('fewer'));const k=i.ok-n,w=$('#o-waste')?.checked,p=S.products[id];
   await addL({k:'lq',sid:sidOf(s),table:s.table,what:i.name+': '+i.ok+' → '+n+(w?', '+t('waste'):''),amt:k*i.price,who:who(),why:v('o-why')});
   const items={...s.items,[id]:{...i,ok:n,qty:i.qty-k}};if(!items[id].qty)delete items[id];if(x==='counter'&&!Object.keys(items).length)await del('sessions/counter');else await put('sessions/'+x,{...s,sid:sidOf(s),items});
-  if(w&&p&&trk(p)){await patch('products/'+id,{stock:p.stock-k});await addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',cat:'adj',amt:k*p.cost,m:'none',note:p.name+' -'+k+', '+v('o-why')})}show('sess',x)},
+  if(w&&p&&trk(p)){await multi([incS(id,-k)]);await addE(tday(),{id:uid(),day:tday(),t:Date.now(),dir:'out',cat:'adj',amt:k*p.cost,m:'none',note:p.name+' -'+k+', '+v('o-why')})}show('sess',x)},
  async pay(){const{s,f,d,tot,m,rv}=payCalc(),x=dlg.x.x,now=dlg.x.now,cust=v('p-cust');if(m==='credit'&&!cust)return toast(t('needcust'));if(m==='cash'&&rv&&rv<tot)return toast(t('short'));
   const day=biz(now),pre=day.slice(8)+day.slice(5,7)+day.slice(2,4)+'-',nx=Math.max(0,...vals(S.days[day]?.b).map(b=>+b.no.split('-')[1]||0))+1,items={};for(const[id,i]of Object.entries(s.items||{}))items[id]={name:i.name,price:i.price,qty:i.qty,cost:trk(S.products[id])?S.products[id]?.cost||0:0};
   const id=dlg.x.id??=uid(),b={id,sid:sidOf(s),no:pre+String(nx).padStart(3,'0'),day,start:s.start,end:now,table:s.table||'',mode:s.mode,mins:s.mode==='none'?0:s.mode==='hour'?mins(s,now):Math.floor(ms(s,now)/60000),rate:s.rate||0,frate:s.frate||0,frames:s.frames||0,fee:f,items,disc:d,total:tot,recv:m==='cash'?rv:0,cust,pays:m==='credit'||!tot?[]:[{t:now,day,m,amt:tot}]};
-  await patch('days/'+day,{day,b:{[id]:b}});await del('sessions/'+x);await stockBy(items,-1);show('bill',id)},
+  await multi([{t:'merge',p:'days/'+day,d:{day,b:{[id]:b}}},...(S.sessions[x]?[{t:'del',p:'sessions/'+x}]:[]),...stockOps(items,-1)]);show('bill',id)},
  async collect(f){const b=findB(f.dataset.x),a=Math.min(dueOf(b),num(v('k-amt'))),n=Date.now();if(a<=0)return toast(t('need'));await patch('days/'+b.day,{b:{[b.id]:{pays:[...(b.pays||[]),{t:n,day:biz(n),m:pick('k-m'),amt:a}]}}});show('bill',b.id);toast(t('saved'))},
- async void(f){const b=findB(f.dataset.x);if(b.void)return;await addL({k:'lv',sid:b.sid||'',table:b.table,what:t('billno')+' '+b.no,amt:b.total,who:who(),why:v('v-why')});await patch('days/'+b.day,{b:{[b.id]:{void:v('v-why')}}});await stockBy(b.items,1);show('bill',b.id)},
+ async void(f){const b=findB(f.dataset.x);if(b.void)return;await addL({k:'lv',sid:b.sid||'',table:b.table,what:t('billno')+' '+b.no,amt:b.total,who:who(),why:v('v-why')});await multi([{t:'merge',p:'days/'+b.day,d:{day:b.day,b:{[b.id]:{void:v('v-why')}}}},...stockOps(b.items,1)]);show('bill',b.id)},
  async entry(f){const ref=f.dataset.x,dir=f.dataset.dir,cat=v('e-cat'),amt=num(v('e-amt'));if(amt<=0)return toast(t('need'));const[d0,i0]=ref.split('/'),day=ref?d0:v('e-day'),e={id:i0||uid(),day,t:ref?S.days[d0].e[i0].t:Date.now(),dir,cat,amt,m:pick('e-m'),note:v('e-note')};
   if(cat==='buy'){const p=S.products[v('e-pid')],qn=num(v('e-qty'));if(!p||qn<=0)return toast(t('need'));await addStock(p,qn,amt,e.m,e.note,day)}else await addE(day,e);hide();toast(t('saved'))},
  async restock(f){const p=S.products[f.dataset.x],bk=f.dataset.bk,qn=num(v('r-qty'));if(qn<=0)return toast(t('need'));await addStock(p,qn,num(v('r-amt')),pick('r-m'),'',tday(),num(v('r-low')));if(bk)show('sess',bk);else hide();toast(p.name+': '+t('left')+' '+fm(avail(S.products[p.id])))},
@@ -604,10 +693,10 @@ document.addEventListener('change',e=>{const i=e.target;
  if(i.id==='mv'&&i.value)act(async()=>{const x=i.dataset.x,n=S.tables[i.value],s=S.sessions[x];await put('sessions/'+n.id,{...s,sid:sidOf(s),id:n.id,table:n.name});await del('sessions/'+x);show('sess',n.id)});
  if(i.id==='bkf'&&i.files[0])act(async()=>{await restore(await i.files[0].text())})});
 /* ---------- ເລີ່ມ ---------- */
-function chrome(){document.documentElement.lang=['lo','th','en'][lang];$('#lang').value=lang;$('#shop').textContent=cfg().name||T.home&&['ຮ້ານສະນຸກເກີ','ร้านสนุกเกอร์','Snooker hall'][lang];$('#nav').innerHTML=ready&&view!=='setup'?['home','bills','book','stock','rep','set'].map(k=>`<button data-a="nav" data-x="${k}" ${k===view?'aria-current="page"':''}>${t(k)}${k==='stock'?'<span id="nb"></span>':''}</button>`).join(''):'';$('#prev').hidden=inC||window===window.top;$('#prev .w').textContent=t('prevT');$('#demot').textContent=t('demoT');$('#demob').textContent=t('demoB')}
+function chrome(){document.documentElement.lang=['lo','th','en'][lang];$('#lang').value=lang;$('#shop').textContent=cfg().name||T.home&&['ຮ້ານສະນຸກເກີ','ร้านสนุกเกอร์','Snooker hall'][lang];$('#nav').innerHTML=ready&&!NONAV.includes(view)?['home','bills','book','stock','rep','set'].map(k=>`<button data-a="nav" data-x="${k}" ${k===view?'aria-current="page"':''}>${t(k)}${k==='stock'?'<span id="nb"></span>':''}</button>`).join(''):'';$('#prev').hidden=inC||window===window.top;$('#prev .w').textContent=t('prevT');$('#demot').textContent=t('demoT');$('#demob').textContent=t('demoB')}
 function go(x){const same=view===x;view=x;chrome();$('#main').innerHTML=V[x].shell();V[x].fill();badge();if(!same)scrollTo(0,0)}
 function fill(){if(!ready)return;if(view==='setup'&&S.config.shop&&!busy)return start();V[view].fill();badge();fillD()}
-let lastUn=null;function badge(){const u=unseen().length,be2=$('#bell');be2.hidden=view==='setup';be2.innerHTML=t('bell')+(u?`<span>${u}</span>`:'');if(lastUn!==null&&u>lastUn)setTimeout(()=>toast(t('newlog')+': '+u),50);lastUn=u;const n=vals(S.products).filter(lvl).length,b=$('#nb');if(b){b.textContent=n||'';b.title=t('alertT')}}
+let lastUn=null;function badge(){const u=unseen().length,be2=$('#bell');be2.hidden=NONAV.includes(view);be2.innerHTML=t('bell')+(u?`<span>${u}</span>`:'');if(lastUn!==null&&u>lastUn)setTimeout(()=>toast(t('newlog')+': '+u),50);lastUn=u;const n=vals(S.products).filter(lvl).length,b=$('#nb');if(b){b.textContent=n||'';b.title=t('alertT')}}
 function start(){ready=true;go(S.config.shop?(view==='setup'?'home':view):'setup');if(hotD?.dlg?.n){const h=hotD;hotD=null;try{show(h.dlg.n,h.dlg.x);for(const[i,c]of h.f||[]){const e=document.getElementById(i);if(e&&e.type!=='file')typeof c==='boolean'?e.checked=c:e.value=c}if(dlg?.n==='pay')payCalc();for(const i of['g-cat','g-track','e-cat'])$('#'+i)?.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){hide()}}}
 let hotD=null;
 function demo(){let h=20270;const rn=(a,b)=>{h=(h*1103515245+12345)&0x7fffffff;return a+(h>>8)%(b-a+1)};S=blank();S.config.shop={name:['ສະນຸກເກີ ຕົວຢ່າງ','สนุกเกอร์ ตัวอย่าง','Sample Snooker'][lang],phone:'020 555 0100',addr:'',foot:'',paper:80,step:1,min:0,rnd:1000,cut:5,qr:''};
@@ -621,9 +710,10 @@ function demo(){let h=20270;const rn=(a,b)=>{h=(h*1103515245+12345)&0x7fffffff;r
 async function boot(d){if(d?.view){view=V[d.view]&&d.view!=='setup'?d.view:'home';rng=d.rng||rng;flt=d.flt||flt;if(d.dlg?.n)hotD=d}chrome();
  if(d?.demo){A.demo();if(d.view!=='setup')go(d.view);if(inC)claude.use('db').then(x=>x&&dbBE(x));return}
  if(inC){const db=await claude.use('db');if(db)dbBE(db);else if(!be)noStore();return}
+ if(onWeb&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(onWeb){let c=null;try{c=JSON.parse(ls('snk-cloud'))}catch(e){}if(c?.shop)return openCloud(c);if(ls('snk-moved')){S=real;ready=true;return go('login')}}
  S=real;try{be=realBE=await idbBE()}catch(e){console.error(e);return noStore()}
- /* ເຄື່ອງໃໝ່: ໂຫຼດຮ້ານ, ໂຕະ ແລະ ເມນູເລີ່ມຕົ້ນຈາກ shop.json ຖ້າມີ. ບໍ່ຂຽນທັບຂໍ້ມູນທີ່ມີແລ້ວ */
- if(!S.config.shop&&/^https?:/.test(location.protocol))try{const r=await fetch('shop.json',{cache:'no-store'}),j=r.ok&&await r.json();if(j?.app==='snooker-shop')for(const c of['tables','products','config'])for(const k in j.data[c]||{})await put(c+'/'+k,j.data[c][k])}catch(e){console.warn(e)}
+ if(!S.config.shop&&onWeb){ready=true;return go('login')}
  start()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,rng,flt,demo:be===memBE,dlg:live(),f:dlg?[...document.querySelectorAll('#dlg input,#dlg select')].filter(e=>e.id).map(e=>[e.id,/radio|checkbox/.test(e.type)?e.checked:e.value]):[]}));
 window.__t={calc,get S(){return S}};
