@@ -599,7 +599,10 @@ function demo(){let h=20270;const rn=(a,b)=>{h=(h*1103515245+12345)&0x7fffffff;r
 async function boot(d){if(d?.view){view=V[d.view]&&d.view!=='setup'?d.view:'home';rng=d.rng||rng;flt=d.flt||flt;if(d.dlg?.n)hotD=d}chrome();
  if(d?.demo){A.demo();if(d.view!=='setup')go(d.view);if(inC)claude.use('db').then(x=>x&&dbBE(x));return}
  if(inC){const db=await claude.use('db');if(db)dbBE(db);else if(!be)noStore();return}
- S=real;try{be=realBE=await idbBE()}catch(e){console.error(e);return noStore()}start()}
+ S=real;try{be=realBE=await idbBE()}catch(e){console.error(e);return noStore()}
+ /* ເຄື່ອງໃໝ່: ໂຫຼດຮ້ານ, ໂຕະ ແລະ ເມນູເລີ່ມຕົ້ນຈາກ shop.json ຖ້າມີ. ບໍ່ຂຽນທັບຂໍ້ມູນທີ່ມີແລ້ວ */
+ if(!S.config.shop&&/^https?:/.test(location.protocol))try{const r=await fetch('shop.json',{cache:'no-store'}),j=r.ok&&await r.json();if(j?.app==='snooker-shop')for(const c of['tables','products','config'])for(const k in j.data[c]||{})await put(c+'/'+k,j.data[c][k])}catch(e){console.warn(e)}
+ start()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,rng,flt,demo:be===memBE,dlg:live(),f:dlg?[...document.querySelectorAll('#dlg input,#dlg select')].filter(e=>e.id).map(e=>[e.id,/radio|checkbox/.test(e.type)?e.checked:e.value]):[]}));
 window.__t={calc,get S(){return S}};
 hot?.ready?hot.ready(boot):boot(hot?.data);
